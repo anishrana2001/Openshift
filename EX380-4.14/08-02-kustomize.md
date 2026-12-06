@@ -100,7 +100,7 @@ spec:
     app: nginx-app
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8080
 EOF
 ```
 
