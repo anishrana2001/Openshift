@@ -193,8 +193,9 @@ resources:
 
 namePrefix: dev-
 
-commonLabels:
-  environment: development
+labels:
+  - pairs:
+      environment: development
 
 configMapGenerator:
   - name: nginx-config
