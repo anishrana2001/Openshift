@@ -78,7 +78,7 @@ spec:
         - name: nginx
           image: nginxinc/nginx-unprivileged
           ports:
-            - containerPort: 80
+            - containerPort: 8080
           envFrom:
             - configMapRef:
                 name: nginx-config
