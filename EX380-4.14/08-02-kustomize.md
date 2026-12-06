@@ -410,6 +410,13 @@ curl http://$(oc get route prod-nginx-service \
 
 Review the architecture created during this lab.
 
+```
+cd ..
+```
+```
+tree kustomize-lab/
+```
+
 ```text
 kustomize-lab/
 │
@@ -469,8 +476,8 @@ After completing the lab, remove the OpenShift projects:
 
 ```bash
 oc delete project kustomize-dev
-
 oc delete project kustomize-prod
+rm -rf kustomize-lab/
 ```
 
 Verify:
