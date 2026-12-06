@@ -304,8 +304,9 @@ resources:
 
 namePrefix: prod-
 
-commonLabels:
-  environment: production
+labels:
+  - pairs:
+      environment: production
 
 configMapGenerator:
   - name: nginx-config
