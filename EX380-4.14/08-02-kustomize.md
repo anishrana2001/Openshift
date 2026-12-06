@@ -76,7 +76,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx:1.27
+          image: nginxinc/nginx-unprivileged
           ports:
             - containerPort: 80
           envFrom:
