@@ -173,7 +173,7 @@ kind: Deployment
 metadata:
   name: nginx-app
 spec:
-  replicas: 1
+  replicas: 2
 EOF
 ```
 
@@ -223,7 +223,7 @@ Observe the following changes:
 - Namespace is set to `kustomize-dev`.
 - Environment label is set to `development`.
 - ConfigMap values are customized.
-- Deployment replicas remain at 1.
+- Deployment replicas will change to 2.
 
 ### 3.4 Create Development Project
 
