@@ -290,38 +290,162 @@ Each MachineConfig writes one file to the intended node.
 
 Ignition `mode` is an integer. The decimal equivalents of the requested Linux permission values are:
 
-```
-For example:
+# Calculating Ignition File Permission Modes
 
-0744
-- Owner: 7 = 4 + 2 + 1 = rwx
-- Group: 4 = r
-- Others: 4 = r
-Therefore, 0744 means rwxr--r--.
-2. Understand octal-to-decimal conversion
-Octal uses base 8, whereas decimal uses base 10.
+Ignition expects the `mode` value in **decimal format**, while Linux file permissions are commonly written in **octal format**.
+
+For example, Linux permission `0744` must be converted to decimal before it is entered as an Ignition `mode`.
+
+## 1. Understand Linux permission values
+
+Linux permissions are divided into three groups:
+
+- **Owner (user)**
+- **Group**
+- **Others**
+
+Each permission has a numerical value:
+
+| Permission | Symbol | Value |
+|---|---|---:|
+| Read | `r` | 4 |
+| Write | `w` | 2 |
+| Execute | `x` | 1 |
+| No permission | `-` | 0 |
+
+### Example: `0744`
+
+- Owner: `7 = 4 + 2 + 1 = rwx`
+- Group: `4 = r`
+- Others: `4 = r`
+
+Therefore, `0744` means:
+
+```text
+rwxr--r--
+```
+
+## 2. Understand octal-to-decimal conversion
+
+Octal uses **base 8**, whereas decimal uses **base 10**.
 
 The conversion formula is:
+
 \[
-(a b c)_8 = a \times 8^2+b \times 8^1+c \times 8^0
+(abc)_8 = a \times 8^2 + b \times 8^1 + c \times 8^0
 \]
 
 Remember:
+
 - \(8^2 = 64\)
 - \(8^1 = 8\)
 - \(8^0 = 1\)
-3. Calculate your three examples
-Example 1: Linux permission 0744
 
-Ignore the leading zero for calculation.
+For a three-digit Linux permission, multiply:
+
+- The first digit by 64.
+- The second digit by 8.
+- The third digit by 1.
+
+Add the results to get the decimal value.
+
+## 3. Calculate the three examples
+
+### Example 1: Linux permission `0744`
+
+Ignore the leading zero for the conversion.
+
 \[
-744_8 = (7 \times 64)+(4 \times 8)+(4 \times 1)
+744_8 = (7 \times 64) + (4 \times 8) + (4 \times 1)
 \]
 
 \[
-=448+32+4
+= 448 + 32 + 4
 \]
+
+\[
+= 484
+\]
+
+**Ignition mode: `484`**
+
+```yaml
+mode: 484
 ```
+
+### Example 2: Linux permission `0664`
+
+Ignore the leading zero for the conversion.
+
+\[
+664_8 = (6 \times 64) + (6 \times 8) + (4 \times 1)
+\]
+
+\[
+= 384 + 48 + 4
+\]
+
+\[
+= 436
+\]
+
+**Ignition mode: `436`**
+
+```yaml
+mode: 436
+```
+
+### Example 3: Linux permission `0444`
+
+Ignore the leading zero for the conversion.
+
+\[
+444_8 = (4 \times 64) + (4 \times 8) + (4 \times 1)
+\]
+
+\[
+= 256 + 32 + 4
+\]
+
+\[
+= 292
+\]
+
+**Ignition mode: `292`**
+
+```yaml
+mode: 292
+```
+
+## 4. Quick reference table
+
+| Linux permission (octal) | Permission description | Ignition mode (decimal) |
+|---|---|---:|
+| `0744` | `rwxr--r--` | `484` |
+| `0664` | `rw-rw-r--` | `436` |
+| `0444` | `r--r--r--` | `292` |
+
+## 5. Important EX380 reminder
+
+When configuring files through a MachineConfig, use the decimal equivalent in the Ignition `mode` field.
+
+For example:
+
+```yaml
+storage:
+  files:
+    - filesystem: root
+      path: /etc/example.conf
+      mode: 420
+      overwrite: true
+      contents:
+        source: data:text/plain;charset=utf-8;base64,ZXhhbXBsZQ==
+```
+
+Here, `420` is the decimal equivalent of Linux permission `0644`.
+
+**Remember:** Convert the octal permission to decimal before entering it as the Ignition `mode` value.
+
 | Requested Linux mode | Ignition `mode` |
 |---|---:|
 | `0744` | `484` |
