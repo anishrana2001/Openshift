@@ -290,6 +290,38 @@ Each MachineConfig writes one file to the intended node.
 
 Ignition `mode` is an integer. The decimal equivalents of the requested Linux permission values are:
 
+```
+For example:
+
+0744
+- Owner: 7 = 4 + 2 + 1 = rwx
+- Group: 4 = r
+- Others: 4 = r
+Therefore, 0744 means rwxr--r--.
+2. Understand octal-to-decimal conversion
+Octal uses base 8, whereas decimal uses base 10.
+
+The conversion formula is:
+\[
+(a b c)_8 = a \times 8^2+b \times 8^1+c \times 8^0
+\]
+
+Remember:
+- \(8^2 = 64\)
+- \(8^1 = 8\)
+- \(8^0 = 1\)
+3. Calculate your three examples
+Example 1: Linux permission 0744
+
+Ignore the leading zero for calculation.
+\[
+744_8 = (7 \times 64)+(4 \times 8)+(4 \times 1)
+\]
+
+\[
+=448+32+4
+\]
+```
 | Requested Linux mode | Ignition `mode` |
 |---|---:|
 | `0744` | `484` |
