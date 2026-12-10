@@ -181,8 +181,8 @@ Students should understand the difference between Linux octal permissions and th
 ## 
 
 
-<img width="1908" height="1032" alt="image" src="https://github.com/user-attachments/assets/d304b252-947a-4cd6-99ae-341652623a34" />
 
+<img width="1908" height="1032" alt="Screenshot 2026-12-10 at 11 07 39 PM" src="https://github.com/user-attachments/assets/762bf294-f60e-4ba4-a926-b35b02fa74ab" />
 
 
 ## ✅ Final Validation
