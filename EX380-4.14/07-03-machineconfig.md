@@ -7,7 +7,7 @@
 
 Assign the custom node-role labels:
 
-```bash
+
 oc label node worker01 node-role.kubernetes.io/datacenter=""
 oc label node worker02 node-role.kubernetes.io/cloud=""
 oc label node worker03 node-role.kubernetes.io/customer1=""
