@@ -180,8 +180,8 @@ Students should understand the difference between Linux octal permissions and th
 
 ## 
 
-<img width="1908" height="1032" alt="image" src="https://github.com/user-attachments/assets/c006f4b2-ef9b-4c8b-ac7d-18af5c054057" />
 
+<img width="1908" height="1032" alt="image" src="https://github.com/user-attachments/assets/d304b252-947a-4cd6-99ae-341652623a34" />
 
 
 
