@@ -105,41 +105,13 @@ https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-
 
 ---
 
-## 📝 Permission Reference
-
-Students should be familiar with both numeric and symbolic Linux file permissions.
-
-| Numeric permission | Symbolic permission | Description |
-|---|---|---|
-| `0744` | `rwxr--r--` | Owner: read, write, execute; Group and Others: read |
-| `0664` | `rw-rw-r--` | Owner and Group: read, write; Others: read |
-| `0444` | `r--r--r--` | Everyone: read only |
-
-**Important:** Ignition's JSON `mode` field uses an integer. The equivalent decimal values are:
-
-| Linux permission | Ignition `mode` integer |
-|---|---:|
-| `0744` | `484` |
-| `0664` | `436` |
-| `0444` | `292` |
-
-Students should understand the difference between Linux octal permissions and the integer representation used in Ignition.
-
----
-
-
-## Instructor Solution Guide (OpenShift 4.14)
-
----
 
 ## 1. Verify access and node labels
 
 Log in to the cluster and confirm the current context:
 
 ```bash
-oc whoami
-oc project
-oc get nodes
+oc login -u admin -p redhatocp https://api.ocp4.example.com:6443
 ```
 
 Confirm the three lab nodes exist:
@@ -165,6 +137,9 @@ git clone https://git.ocp4.example.com/developer/task8-machineconfig.git
 cd task8-machineconfig ; ls -ltr
 ```
 
+```bash
+cd base
+```
 
 ---
 
@@ -238,6 +213,9 @@ No additional MCP metadata labels are required for this exercise. The node selec
 Each MachineConfig writes one file to the intended node.
 
 Ignition `mode` is an integer. The decimal equivalents of the requested Linux permission values are:
+
+<img width="1464" height="1037" alt="image" src="https://github.com/user-attachments/assets/74a87d44-04ee-42e8-9a32-c97371dc5beb" />
+
 
 # Calculating Ignition File Permission Modes
 
