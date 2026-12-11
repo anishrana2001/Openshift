@@ -4,8 +4,8 @@
 
 ```
 ### Step 1: Label the worker nodes
-
-Assign the custom node-role labels:
+oc login -u admin -p redhatocp https://api.ocp4.example.com:6443
+## Assign the custom node-role labels:
 
 
 oc label node worker01 node-role.kubernetes.io/datacenter=""
@@ -23,7 +23,7 @@ cd /home/student/ex380/task8/machineconfig/
 
 ### Step 3: Create the base ConfigMap
 
-Create `base/configmap.yaml`:
+#### Create `base/configmap.yaml`:
 
 
 cat << 'EOF' > base/configmap.yaml
