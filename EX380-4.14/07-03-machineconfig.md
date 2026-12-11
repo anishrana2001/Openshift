@@ -84,6 +84,7 @@ chmod 600 ~/.git-credentials
 git add .
 git commit -m "Add EX380 practice files for Task8"
 git push -u origin main
+git remote remove origin
 ```
 ---
 
@@ -1085,3 +1086,14 @@ After completing the exercise, verify that:
 - Each file has the requested path, filesystem, overwrite policy, permissions, and content.
 - The configurations are applied to the intended nodes.
 - The Git repository contains the required changes.
+
+
+### How to clean the lab ?
+```
+curl -sS --request DELETE \
+  --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+  "https://git.ocp4.example.com/api/v4/projects/developer%2Ftask8-machineconfig"
+git remote remove origin
+rm -rf /home/student/ex380/
+
+```
