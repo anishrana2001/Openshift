@@ -87,6 +87,33 @@ git push -u origin main
 ```
 ---
 
+## Login into the GitOps and create a token.
+
+1. Create a Personal Access Token
+
+Log in to GitLab and navigate to:
+
+Profile → Edit profile → Access Tokens
+
+Create a token with:
+
+- Token name: EX380-Cleanup
+
+- Scope: api
+
+Select the **PRIVATE-TOKEN** header for API authentication.
+
+
+<img width="1208" height="749" alt="image" src="https://github.com/user-attachments/assets/b22b8c91-1753-404c-8446-0382a403f376" />
+
+<img width="952" height="749" alt="image" src="https://github.com/user-attachments/assets/6dcd6c97-7602-4631-8de8-1257ac2b0658" />
+
+## Now, save the gitlab token. 
+
+```
+GITLAB_TOKEN=PASTE_YOUR_TOKEN
+```
+
 ## 🎯 Task 8 – Student Exercise
 
 ### 📌 Objective
