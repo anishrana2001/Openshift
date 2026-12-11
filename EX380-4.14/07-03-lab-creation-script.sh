@@ -9,17 +9,13 @@ oc label node worker03 node-role.kubernetes.io/customer1=""
 
 ### Step 2: Create the directory structure
 
-
 mkdir -p /home/student/ex380/task8/machineconfig/base
 mkdir -p /home/student/ex380/task8/machineconfig/overlays/development
 
 cd /home/student/ex380/task8/machineconfig/
 
 
-### Step 3: Create the base ConfigMap
-
-#### Create `base/configmap.yaml`:
-
+### Step 3: Create the base ConfigMap `base/configmap.yaml`:
 
 cat << 'EOF' > base/configmap.yaml
 apiVersion: v1
@@ -31,10 +27,7 @@ data:
   APP_MESSAGE: Welcome to Kustomize
 EOF
 
-## Step 4: Create the base Kustomization
-
-### Create `base/kustomization.yaml`:
-
+## Step 4: Create the base Kustomization `base/kustomization.yaml`:
 
 cat <<EOF > base/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -45,10 +38,7 @@ resources:
 EOF
 
 
-### Step 5: Create the development overlay
-
-##  Create `overlays/development/kustomization.yaml`:
-
+### Step 5: Create the development overlay `overlays/development/kustomization.yaml`:
 
 cat <<EOF > overlays/development/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -80,3 +70,5 @@ git add .
 git commit -m "Add EX380 practice files for Task8"
 git push -u origin main
 git remote remove origin
+cd /home/student/ex380/task8/machineconfig/
+rm -rf *
