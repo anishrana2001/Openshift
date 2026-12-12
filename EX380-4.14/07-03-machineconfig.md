@@ -145,8 +145,6 @@ cd base
 
 ## 4. Create the three custom MachineConfigPools
 
-Create the MCP manifests under `base/`.
-
 You can take a reference from below.
 
 <img width="1908" height="1032" alt="Screenshot 2026-12-10 at 11 07 39 PM" src="https://github.com/user-attachments/assets/762bf294-f60e-4ba4-a926-b35b02fa74ab" />
@@ -241,10 +239,10 @@ Convert the content to base64.
 cat 08-09-datacenter-hdd.yaml | base64 -w0 ; echo
 ```
 
-Create `base/61-datacenter-hdd.yaml`:
+Create `61-datacenter-hdd.yaml`:
 
 ```bash
-cat <<'EOF' > base/61-datacenter-hdd.yaml
+cat <<'EOF' > 61-datacenter-hdd.yaml
 apiVersion: machineconfiguration.openshift.io/v1
 kind: MachineConfig
 metadata:
@@ -288,10 +286,10 @@ cat /etc/datacenter-hdd.txt
 
 ### 5.2 Cloud SSD MachineConfig
 
-Create `base/61-cloud-ssd.yaml`:
+Create `61-cloud-ssd.yaml`:
 
 ```bash
-cat <<'EOF' > base/61-cloud-ssd.yaml
+cat <<'EOF' > 61-cloud-ssd.yaml
 apiVersion: machineconfiguration.openshift.io/v1
 kind: MachineConfig
 metadata:
@@ -325,10 +323,10 @@ This creates:
 
 ### 5.3 Customer1 Certificate MachineConfig
 
-Create `base/99-customer1-cert.yaml`:
+Create `99-customer1-cert.yaml`:
 
 ```bash
-cat <<'EOF' > base/99-customer1-cert.yaml
+cat <<'EOF' > 99-customer1-cert.yaml
 apiVersion: machineconfiguration.openshift.io/v1
 kind: MachineConfig
 metadata:
@@ -364,12 +362,12 @@ This creates:
 
 ## 6. Update the base Kustomization
 
-Edit `base/kustomization.yaml` so it includes the ConfigMap, all three MCPs and all three MachineConfigs.
+Edit `kustomization.yaml` so it includes the ConfigMap, all three MCPs and all three MachineConfigs.
 
 Replace its contents with:
 
 ```bash
-cat <<'EOF' > base/kustomization.yaml
+cat <<'EOF' > kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -383,19 +381,6 @@ resources:
   - 99-customer1-cert.yaml
 EOF
 ```
-
-The development overlay should continue to reference the base directory.
-
-Check `overlays/development/kustomization.yaml`:
-
-```yaml
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-
-resources:
-  - ../../base
-```
-
 ---
 
 ## 7. Review the final directory structure
@@ -410,58 +395,15 @@ The relevant structure should be:
 
 ```text
 .
-├── base
-│   ├── 61-cloud-ssd.yaml
-│   ├── 61-datacenter-hdd.yaml
-│   ├── 90-mcp-cloud.yaml
-│   ├── 90-mcp-customer1.yaml
-│   ├── 90-mcp-datacenter.yaml
-│   ├── 99-customer1-cert.yaml
-│   ├── configmap.yaml
-│   └── kustomization.yaml
-└── overlays
-    └── development
-        └── kustomization.yaml
-```
+ ├── 61-cloud-ssd.yaml
+ ├── 61-datacenter-hdd.yaml
+ ├── 90-mcp-cloud.yaml
+ ├── 90-mcp-customer1.yaml
+ ├── 90-mcp-datacenter.yaml
+ ├── 99-customer1-cert.yaml
+ ├── configmap.yaml
+ └── kustomization.yaml
 
----
-
-## 8. Validate the Kustomize build before deployment
-
-First, render the complete overlay:
-
-```bash
-oc kustomize overlays/development
-```
-
-If the command is not available in the installed client, use:
-
-```bash
-kubectl kustomize overlays/development
-```
-
-Check that the rendered output contains:
-
-- 3 `MachineConfigPool` objects.
-- 3 `MachineConfig` objects.
-- 1 existing `ConfigMap` object.
-
-You can also validate the YAML through the API server without persisting the resources:
-
-```bash
-oc apply --dry-run=server -k overlays/development
-```
-
-Resolve any YAML, API-version or selector errors before applying.
-
----
-
-## 9. Apply the complete configuration
-
-Apply all resources through the development overlay:
-
-```bash
-oc apply -k overlays/development
 ```
 
 Check that the resources exist:
@@ -469,26 +411,10 @@ Check that the resources exist:
 ```bash
 oc get mcp
 oc get machineconfig
-oc get configmap nginx-config
-```
-
-The custom MCPs should be named:
-
-```text
-datacenter
-cloud
-customer1
-```
-
-The MachineConfigs should be named:
-
-```text
-61-datacenter-hdd
-61-cloud-ssd
-99-customer1-cert
 ```
 
 ---
+
 
 ## 10. Monitor MachineConfigPool rollout
 
@@ -707,7 +633,7 @@ git diff
 Stage and commit the solution:
 
 ```bash
-git add base/
+git add 
 git commit -m "Add role-specific MachineConfigs and MachineConfigPools"
 ```
 
