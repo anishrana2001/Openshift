@@ -7,17 +7,16 @@ oc label node worker01 node-role.kubernetes.io/datacenter=""
 oc label node worker02 node-role.kubernetes.io/cloud=""
 oc label node worker03 node-role.kubernetes.io/customer1=""
 
-### Step 2: Create the directory structure
 
-mkdir -p /home/student/ex380/task8/machineconfig/base
-mkdir -p /home/student/ex380/task8/machineconfig/overlays/development
+### Step 2: Create the root directory
+
+mkdir -p /home/student/ex380/task8/machineconfig
 
 cd /home/student/ex380/task8/machineconfig/
 
+### Step 3: Create ConfigMap in root directory
 
-### Step 3: Create the base ConfigMap `base/configmap.yaml`:
-
-cat << 'EOF' > base/configmap.yaml
+cat << 'EOF' > configmap.yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -28,9 +27,9 @@ data:
   APP_MESSAGE: Welcome to Kustomize
 EOF
 
-## Step 4: Create the base Kustomization `base/kustomization.yaml`:
+### Step 4: Create root Kustomization
 
-cat <<EOF > base/kustomization.yaml
+cat << 'EOF' > kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -38,16 +37,10 @@ resources:
   - configmap.yaml
 EOF
 
+### Step 5: Validate Kustomize configuration
 
-### Step 5: Create the development overlay `overlays/development/kustomization.yaml`:
+oc kustomize .
 
-cat <<EOF > overlays/development/kustomization.yaml
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-
-resources:
-  - ../../base
-EOF
 
 
 ### Step 6: Initialize the Git repository
