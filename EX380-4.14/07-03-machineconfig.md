@@ -784,7 +784,7 @@ After completing the exercise, verify that:
 **</details>**
 
 
-### How to clean the lab ?
+<details>
 <summary><strong>✅ ow to clean the lab ?</strong></summary>
 ```
 curl -sS --request DELETE \
