@@ -92,14 +92,15 @@ Or you can do it from Portal itself too.
       - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-cloud-ssd.yaml`
 
 ### 🔐 3. Customer1 Certificate MachineConfig, for this create a file named **`99-customer1-cert.yaml`** for MachineConfig with the following configuration:
+
     - Apply this MachineConfig only to nodes marked with the role `machineconfiguration.openshift.io/role: customer1`
     - Create a file at **`/etc/customer1-cert.crt`**.
-      - Use the latest Ignition version.
-      - The filesystem must be `root`.
-      - The overwrite policy must be `true`.
-      - Set the file permission to **`r--r--r--`** (`0444`).
-      - The content of the source file `08-09-customer1-cert.crt` must be visible in `/etc/customer1-cert.crt`.
-      - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-customer1-cert.crt`
+       - Use the latest Ignition version.
+       - The filesystem must be `root`.
+       - The overwrite policy must be `true`.
+       - Set the file permission to **`r--r--r--`** (`0444`).
+       - The content of the source file `08-09-customer1-cert.crt` must be visible in `/etc/customer1-cert.crt`.
+       - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-customer1-cert.crt`
 
 ---
 <details>
