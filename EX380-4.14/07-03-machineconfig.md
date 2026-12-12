@@ -12,7 +12,7 @@
 </div>
 
 ---
-# 🧪 EX380 – Task 8: MachineConfig and MachineConfigPool Practice
+
 
 ## 🛠️ Part 1: How to Prepare the Lab
 
