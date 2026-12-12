@@ -785,8 +785,9 @@ After completing the exercise, verify that:
 
 
 <details>
-<summary><strong>✅ ow to clean the lab ?</strong></summary>
-```
+<summary><strong>✅ How to clean the lab ?</strong></summary>
+  
+```bash
 curl -sS --request DELETE \
   --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
   "https://git.ocp4.example.com/api/v4/projects/developer%2Ftask8-machineconfig"
@@ -795,6 +796,6 @@ rm -rf /home/student/ex380/
 oc delete application app-datacenter-hdd -n openshift-gitops
 oc delete mcp datacenter
 oc delete mc 51-datacenter
-
 ```
+
 </details>
