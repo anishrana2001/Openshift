@@ -781,15 +781,20 @@ After completing the exercise, verify that:
 - Each file has the requested path, filesystem, overwrite policy, permissions, and content.
 - The configurations are applied to the intended nodes.
 - The Git repository contains the required changes.
+**</details>**
 
 
 ### How to clean the lab ?
+<summary><strong>✅ ow to clean the lab ?</strong></summary>
 ```
 curl -sS --request DELETE \
   --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
   "https://git.ocp4.example.com/api/v4/projects/developer%2Ftask8-machineconfig"
 git remote remove origin
 rm -rf /home/student/ex380/
+oc delete application app-datacenter-hdd -n openshift-gitops
+oc delete mcp datacenter
+oc delete mc 51-datacenter
 
 ```
 </details>
