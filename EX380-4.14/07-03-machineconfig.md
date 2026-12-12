@@ -796,6 +796,7 @@ rm -rf /home/student/ex380/
 oc delete application app-datacenter-hdd -n openshift-gitops
 oc delete mcp datacenter
 oc delete mc 51-datacenter
+rm -rf /home/student/07-03-lab-creation-script.sh
 ```
 
 </details>
