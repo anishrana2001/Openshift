@@ -91,7 +91,7 @@ Or you can do it from Portal itself too.
       - The content of the source file `08-09-cloud-ssd.yaml` must be visible in `/etc/cloud-ssd.txt`.
       - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-cloud-ssd.yaml`
 
-### 🔐 3. Customer1 Certificate MachineConfig, for this create a file named **`99-customer1-cert.yaml`** for MachineConfig with the following configuration:
+  ### 🔐 3. Customer1 Certificate MachineConfig, for this create a file named **`99-customer1-cert.yaml`** for MachineConfig with the following configuration:
 
     - Apply this MachineConfig only to nodes marked with the role `machineconfiguration.openshift.io/role: customer1`
     - Create a file at **`/etc/customer1-cert.crt`**.
