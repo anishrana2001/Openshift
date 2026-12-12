@@ -16,6 +16,9 @@
 
 ## 🛠️ Part 1: How to Prepare the Lab
 
+
+<details>
+<summary><LAB>✅ Show How to Prepare the Lab</strong></summary>
 ```
 oc login -u admin -p redhatocp https://api.ocp4.example.com:6443
 wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/07-03-lab-creation-script.sh
@@ -61,7 +64,7 @@ curl --request PUT \
 Or you can do it from Portal itself too.
 
 <img width="1464" height="1037" alt="Screenshot 2026-12-12 at 3 00 32 PM" src="https://github.com/user-attachments/assets/2cd2fc20-56cf-4f58-801a-b6ebfea1eb83" />
-
+</details>
 
 ## 🎯 Task 8 – Student Exercise
 
