@@ -22,6 +22,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-config
+  namespace: default
 data:
   APP_ENV: base
   APP_MESSAGE: Welcome to Kustomize
