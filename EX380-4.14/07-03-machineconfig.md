@@ -5,7 +5,7 @@
 ## MachineConfig and MachineConfigPool
 
 ![OpenShift](https://img.shields.io/badge/OpenShift-4.18-EE0000?logo=redhatopenshift&logoColor=white)
-![MachineConfig](https://img.shields.io/badge/MachineConfig-EE0000?logo=redhatopenshift&logoColor=white)
+![MachineConfig](https://img.shields.io/badge/MachineConfig-2496ED?logo=redhatopenshift&logoColor=white)
 ![MachineConfigPool](https://img.shields.io/badge/MachineConfigPool-EE0000?logo=redhatopenshift&logoColor=white)
 ![Guide](https://img.shields.io/badge/Guide-Student_Ready-2EA44F)
 
