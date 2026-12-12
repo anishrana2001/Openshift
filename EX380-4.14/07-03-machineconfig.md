@@ -1,3 +1,17 @@
+<div align="center">
+
+# 🔴 EX380 Task 8
+
+## MachineConfig and MachineConfigPool
+
+![OpenShift](https://img.shields.io/badge/OpenShift-4.18-EE0000?logo=redhatopenshift&logoColor=white)
+![MachineConfig](https://img.shields.io/badge/MachineConfig-EE0000?logo=redhat&logoColor=white)
+![MachineConfigPool](https://img.shields.io/badge/MachineConfigPool-EE0000?logo=redhat&logoColor=white)
+![Guide](https://img.shields.io/badge/Guide-Student_Ready-2EA44F)
+
+</div>
+
+---
 # 🧪 EX380 – Task 8: MachineConfig and MachineConfigPool Practice
 
 ## 🛠️ Part 1: How to Prepare the Lab
@@ -51,73 +65,43 @@ Or you can do it from Portal itself too.
 
 ## 🎯 Task 8 – Student Exercise
 
-### 📌 Objective
+- You need to create an ArgoCD application with named **`app-task8-machineconfig`** must be exists in the ArgoCD with the Sync Policy configured as `Manual`.
+- The Git repository **`https://git.ocp4.example.com/developer/task8-machineconfig.git`** contains 3 MachineConfig resources as follows:
 
-The Git repository below must contain **three MachineConfig resources** with the specified configurations:
+### 1. 🖥️ Datacenter HDD MachineConfig, For this create a file named **`61-datacenter-hdd.yaml`** for MachineConfig with the following configuration:
+- Apply this MachineConfig only to nodes marked with the role `machineconfiguration.openshift.io/role: datacenter`
+- It should create a file at **`/etc/datacenter-hdd.txt`**.
+  - Use Ignition version `3.4.0`, supported by the OpenShift 4.14 environment.
+  - The filesystem must be `root`.
+  - The overwrite policy must be `true`.
+  - Set the file permission to **`0744`** (`rwxr--r--`).
+  - The content of the **source file** `08-09-datacenter-hdd.yaml` must be visible in `/etc/datacenter-hdd.txt`.
+  - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-datacenter-hdd.yaml`
 
-**Git repository:**
+### 2. ☁️ Cloud SSD MachineConfig, for this create a file named **`61-cloud-ssd.yaml`** for MachineConfig with the following configuration:
+- Apply this MachineConfig only to nodes marked with the role `machineconfiguration.openshift.io/role: cloud`
+- It should create a file at **`/etc/cloud-ssd.txt`**.
+  - Use latest Ignition version.
+  - The **filesystem** must be `root`.
+  - The **overwrite** policy must be `true`.
+  - Set the file permission to **`rw-rw-r--`** (`0664`).
+  - The content of the source file `08-09-cloud-ssd.yaml` must be visible in `/etc/cloud-ssd.txt`.
+  - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-cloud-ssd.yaml`
 
-`https://git.ocp4.example.com/developer/task8-machineconfig.git`
+### 3. 🔐 Customer1 Certificate MachineConfig, for this create a file named **`99-customer1-cert.yaml`** for MachineConfig with the following configuration:
 
-### 1. 🖥️ Datacenter HDD MachineConfig
-
-Create a file named **`61-datacenter-hdd.yaml`** with the following configuration:
-
-- Use Ignition version `3.4.0`, supported by the OpenShift 4.14 environment.
-- Create a file at **`/etc/datacenter-hdd.txt`**.
-- The filesystem must be `root`.
-- The overwrite policy must be `true`.
-- Apply this MachineConfig only to nodes marked with the following role:
-
-  `machineconfiguration.openshift.io/role: datacenter`
-
-- Set the file permission to **`0744`** (`rwxr--r--`).
-- The content of the source file `08-09-datacenter-hdd.yaml` must be visible in `/etc/datacenter-hdd.txt`.
-
-**Source file:**
-
-https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-datacenter-hdd.yaml
-
-### 2. ☁️ Cloud SSD MachineConfig
-
-Create a file named **`61-cloud-ssd.yaml`** with the following configuration:
-
-- Use Ignition version `3.4.0`, supported by the OpenShift 4.14 environment.
-- Create a file at **`/etc/cloud-ssd.txt`**.
-- The filesystem must be `root`.
-- The overwrite policy must be `true`.
-- Apply this MachineConfig only to nodes marked with the following role:
-
-  `machineconfiguration.openshift.io/role: cloud`
-
-- Set the file permission to **`rw-rw-r--`** (`0664`).
-- The content of the source file `08-09-cloud-ssd.yaml` must be visible in `/etc/cloud-ssd.txt`.
-
-**Source file:**
-
-https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-cloud-ssd.yaml
-
-### 3. 🔐 Customer1 Certificate MachineConfig
-
-Create a file named **`99-customer1-cert.yaml`** with the following configuration:
-
-- Use Ignition version `3.4.0`, supported by the OpenShift 4.14 environment.
+- Apply this MachineConfig only to nodes marked with the role `machineconfiguration.openshift.io/role: customer1`
 - Create a file at **`/etc/customer1-cert.crt`**.
-- The filesystem must be `root`.
-- The overwrite policy must be `true`.
-- Apply this MachineConfig only to nodes marked with the following role:
-
-  `machineconfiguration.openshift.io/role: customer1`
-
-- Set the file permission to **`r--r--r--`** (`0444`).
-- The content of the source file `08-09-customer1-cert.crt` must be visible in `/etc/customer1-cert.crt`.
-
-**Source file:**
-
-https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-customer1-cert.crt
+  - Use the latest Ignition version.
+  - The filesystem must be `root`.
+  - The overwrite policy must be `true`.
+  - Set the file permission to **`r--r--r--`** (`0444`).
+  - The content of the source file `08-09-customer1-cert.crt` must be visible in `/etc/customer1-cert.crt`.
+  - **Source file:** `https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-customer1-cert.crt`
 
 ---
-
+<details>
+<summary><strong>✅ Show the complete solution and explanation</strong></summary>
 
 ## 1. Verify access and node labels
 
@@ -879,3 +863,4 @@ git remote remove origin
 rm -rf /home/student/ex380/
 
 ```
+</details>
