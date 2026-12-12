@@ -18,7 +18,9 @@
 
 
 <details>
+
 <summary><LAB>✅ Show How to Prepare the Lab</strong></summary>
+
 ```
 oc login -u admin -p redhatocp https://api.ocp4.example.com:6443
 wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/07-03-lab-creation-script.sh
