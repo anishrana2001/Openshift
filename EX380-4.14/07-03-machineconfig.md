@@ -223,6 +223,25 @@ The `contents.source` values below are data URLs containing the exact text from 
 
 ### 5.1 Datacenter HDD MachineConfig
 
+Before creating the MachineConfig file, we need to download the file for content.
+
+```
+wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX380-4.14/08-09-datacenter-hdd.yaml
+```
+
+One can check the content.
+
+```
+[student@workstation ~]$ cat 08-09-datacenter-hdd.yaml 
+This file is belongs to hdd nodes.
+```
+
+Convert the content to base64.
+
+```
+cat 08-09-datacenter-hdd.yaml | base64 -w0 ; echo
+```
+
 Create `base/61-datacenter-hdd.yaml`:
 
 ```bash
@@ -255,6 +274,18 @@ This creates:
 - Permission: `0744`
 - Overwrite: `true`
 - MachineConfig role: `datacenter`
+
+Login into the node "worker01" for the post checks.
+
+```bash
+oc debug node/worker01
+```
+```
+chroot /host
+```
+```
+cat /etc/datacenter-hdd.txt
+```
 
 ### 5.2 Cloud SSD MachineConfig
 
