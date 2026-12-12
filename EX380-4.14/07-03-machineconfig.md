@@ -36,6 +36,18 @@ Select the **PRIVATE-TOKEN** header for API authentication.
 ```
 GITLAB_TOKEN=PASTE_YOUR_TOKEN
 ```
+### Change the visibility from private to public.
+```bash
+curl --request PUT \
+  --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+  --data "visibility=public" \
+  "https://git.ocp4.example.com/api/v4/projects/5"
+```
+
+Or you can do it from Portal itself too.
+
+<img width="1464" height="1037" alt="Screenshot 2026-12-12 at 3 00 32 PM" src="https://github.com/user-attachments/assets/2cd2fc20-56cf-4f58-801a-b6ebfea1eb83" />
+
 
 ## 🎯 Task 8 – Student Exercise
 
