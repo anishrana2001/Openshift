@@ -371,9 +371,9 @@ kind: Kustomization
 
 resources:
   - configmap.yaml
-  - 90-mcp-datacenter.yaml
-  - 90-mcp-cloud.yaml
-  - 90-mcp-customer1.yaml
+  - mcp-hdd.yaml
+  - mcp-ssd.yaml
+  - mcp-customer1.yaml
   - 61-datacenter-hdd.yaml
   - 61-cloud-ssd.yaml
   - 99-customer1-cert.yaml
@@ -394,10 +394,10 @@ The relevant structure should be:
 ```text
 .
  ├── 61-cloud-ssd.yaml
- ├── 61-datacenter-hdd.yaml
- ├── 90-mcp-cloud.yaml
- ├── 90-mcp-customer1.yaml
- ├── 90-mcp-datacenter.yaml
+ ├── mcp-hdd.yaml
+ ├── mcp-ssd.yaml
+ ├── mcp-customer1.yaml
+ ├── mcp-datacenter.yaml
  ├── 99-customer1-cert.yaml
  ├── configmap.yaml
  └── kustomization.yaml
