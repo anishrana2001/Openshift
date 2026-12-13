@@ -410,8 +410,22 @@ Check that the resources exist:
 oc get mcp
 oc get machineconfig
 ```
-
 ---
+## 8. Create a ArgoCD application
+
+Open the ArgoCD APP from Openshift Portal.
+
+Name: app-task8-machineconfig
+Git URL: https://git.ocp4.example.com/developer/task8-machineconfig.git
+
+
+## 09. Push the files to GitLab
+
+```
+git add .
+git commit -m "Pushing mc and mcp files to gitops"
+git push -u origin main
+```
 
 
 ## 10. Monitor MachineConfigPool rollout
