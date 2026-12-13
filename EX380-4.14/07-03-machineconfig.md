@@ -139,10 +139,6 @@ git clone https://git.ocp4.example.com/developer/task8-machineconfig.git
 cd task8-machineconfig ; ls -ltr
 ```
 
-```bash
-cd base
-```
-
 ---
 
 ## 4. Create the three custom MachineConfigPools
