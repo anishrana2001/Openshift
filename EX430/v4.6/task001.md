@@ -99,8 +99,10 @@ If the browser saves the file to a different default location, move the download
 The supplied screenshot shows an example of the **Risk Indicators** panel. In that earlier capture, the deployment priority displayed as `30`; your own lab may show a different value.
 
 
-<img width="1672" height="953" alt="01-process-discovery-initial" src="https://github.com/user-attachments/assets/d7415f9b-5f88-4ce4-84b3-2cc072904718" />
-<img width="1672" height="953" alt="03-risk-indicators-initial" src="https://github.com/user-attachments/assets/a6f0bc79-955c-474c-8ec3-1afd07acbeab" />
+<img width="1672" height="953" alt="02-01-process-discovery-initial" src="https://github.com/user-attachments/assets/90e7d5fa-0f36-47e2-9f2c-25ad9fcafbcd" />
+
+
+<img width="1672" height="953" alt="04-03-risk-indicators-initial" src="https://github.com/user-attachments/assets/850ba7ff-4364-4eae-945e-6bd4f79394c7" />
 
 
 #### Step 2: Review Process Discovery and lock the baseline
@@ -118,11 +120,14 @@ The supplied screenshot shows an example of the **Risk Indicators** panel. In th
 The following screenshots show the Process Discovery panel and baseline area from the supplied lab environment:
 
 
-<img width="1672" height="953" alt="01-process-discovery-initial" src="https://github.com/user-attachments/assets/9e771b7e-433c-43bf-8949-8515cdc28e81" />
+<img width="1672" height="953" alt="02-01-process-discovery-initial" src="https://github.com/user-attachments/assets/e8791484-0ab6-4e38-970b-f05405a41a19" />
 
-<img width="1672" height="953" alt="02-process-discovery-after-trigger" src="https://github.com/user-attachments/assets/99c439f9-0069-496c-9c6a-3bff68615d7f" />
 
-<img width="1633" height="902" alt="04-baseline-review" src="https://github.com/user-attachments/assets/2b4f645a-79c6-4eea-956f-764406669cb1" />
+<img width="1672" height="953" alt="03-02-process-discovery-after-trigger" src="https://github.com/user-attachments/assets/2386f089-cd3b-464a-9ec6-fee3897a6e2f" />
+
+
+<img width="1633" height="902" alt="05-04-baseline-review" src="https://github.com/user-attachments/assets/153458e0-c919-4f63-89f8-8ee3b1e7c567" />
+
 
 
 #### Step 3: Trigger unauthorized process activity
@@ -146,7 +151,8 @@ The trigger starts a CPU-intensive workload. The script used in the tested image
 5. Check the deployment's policy violations, if the applicable unauthorized-process policy is enabled.
 6. Return to **Risk Indicators** and record the current risk priority/score for comparison with the initial value.
 
-<img width="1633" height="902" alt="05-unexpected-processes" src="https://github.com/user-attachments/assets/2eb6a7ba-a96c-4b67-aff1-a910e748f7d6" />
+<img width="1633" height="902" alt="06-05-unexpected-processes" src="https://github.com/user-attachments/assets/686fd523-fa28-4b41-a522-ecd8c3d4e0f5" />
+
 
 
 **Note:** A process-baseline detection and a change in the overall deployment risk score are not necessarily the same event. Record the score that RHACS actually displays; do not assume that CPU utilization alone must increase the score.
