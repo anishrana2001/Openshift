@@ -1,429 +1,225 @@
-# EX430 -- RHACS Risk Evaluation and Unauthorized Process Investigation
+# EX430 – RHACS Practical Lab: Instructor Solution
 
-## Instructor solution and step-by-step lab walkthrough
-
-This guide uses the custom OpenShift application:
-
--   **Deployment:** `todo-app2`
--   **Namespace:** `deploy-si`
--   **Expected legitimate application:** Python HTTP server on port
-    `8080`
--   **Trigger script:** `/usr/local/bin/cpu-high-process`
-
-The objective is to establish a normal process baseline, lock it,
-execute an additional process, detect the baseline violation in RHACS,
-and identify the process consuming the most CPU.
-
-> **Important distinction:** A process-baseline violation is the
-> dependable outcome of this exercise. CPU consumption by itself does
-> not guarantee that RHACS will increase the deployment risk score.
-> Record the risk score before and after, but do not make a particular
-> score increase an unconditional pass criterion unless you have tested
-> it in your RHACS version and policy configuration.
-
-------------------------------------------------------------------------
-
-## 1. Confirm the application is running normally
-
-Log in to the OpenShift cluster as the `student` user.
-
-``` bash
-oc project deploy-si
-oc get deployment todo-app2
-oc get pods -o wide
-oc rollout status deployment/todo-app2
+## How to prepare the lab 
+```bash
+wget  https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX430/v4.6/09-00-task-vulnerability-review.sh
+chmod +x 09-00-task-vulnerability-review.sh ; sh 09-00-task-vulnerability-review.sh
 ```
 
-Check that the application responds:
+## Task 1. Create the collection named `prod` and select the namespace lebal `environment=customer-red-production` under cluster name  **`asia-del-ocp-cluster`**.
 
-``` bash
+### Solution – Task 1: Create the deployment collection
+
+1. Sign in to the RHACS portal.
+2. Open **Risk** and locate the deployment collection management option (the exact navigation label can vary by RHACS version).
+3. Choose **Create collection**.
+4. Enter the collection name: `prod`.
+5. Configure the collection criteria:
+   - **Cluster:** `asia-del-ocp-cluster`
+   - **Namespace label:** `environment=customer-red-production`
+6. Review the criteria and save the collection.
+7. Reopen or inspect the collection and verify that the cluster and namespace-label criteria are correct.
+
+**Verification:** The collection must be named `prod`, and its criteria must target the requested cluster and namespace label. The collection should include only deployments matching those criteria.
+
+> **Instructor check:** Confirm that the namespace label exists in the target OpenShift cluster before students begin:
+>
+> ```bash
+> oc get namespaces --show-labels
+> ```
+>
+> If the intended namespace needs the label, an administrator can apply it with:
+>
+> ```bash
+> oc label namespace <namespace-name> environment=customer-red-production --overwrite
+> ```
+>
+> Do not apply this label to unrelated namespaces, because they may also be included in the collection.
+
+---
+
+## Task 2. Create the `prodvuln` vulnerability report for the **`deploy-si`** projects in the **`asia-del-ocp-cluster`** cluster. Generate and download the report in ZIP format in the student's user ~/Downloads directory.
+
+### Solution – Task 2: Create and download the vulnerability report
+
+1. In RHACS, open **Vulnerability Management**.
+2. Navigate to the vulnerability reporting section and choose **Create report**.
+3. Set the report name to `prodvuln`.
+4. Select the deployment collection `prod` as the included collection, if the report wizard offers collection-based scope.
+5. Check the report scope carefully:
+   - The requested cluster is `asia-del-ocp-cluster`.
+   - The requested project/namespace scope is `deploy-si`.
+6. Keep the remaining report settings at their defaults unless the lab environment requires otherwise.
+7. Do not configure a delivery destination.
+8. Generate the report.
+9. Download the generated report in **ZIP** format.
+10. Save it in the student's `~/Downloads` directory.
+
+Verify the downloaded file:
+
+```bash
+ls -lh ~/Downloads
+```
+
+If the browser saves the file to a different default location, move the downloaded ZIP file into `~/Downloads`.
+
+> **Scope consistency check:** Task 1 defines `prod` by a namespace label, while Task 2 explicitly names `deploy-si`. Before running the lab, ensure that `deploy-si` has the requested label if the report is intended to use the `prod` collection. Otherwise, the collection-based report scope and the explicitly named namespace may not match.
+
+---
+
+## Task 3: Perform Risk Evaluation and Investigate Unauthorized Process Execution
+
+1. Open the deployment's Risk Assessment in the RHACS dashboard. Record its initial risk score and review the Process Discovery information.
+
+2. Configure and lock the container's process execution baseline. For this, lock down its process execution baseline.
+
+3. Access the workstation as the `student` user and execute the following command to trigger unauthorized process activity:
+
+   ```bash
+   oc exec -n deploy-si deploy/todo-app2 -- /usr/local/bin/cpu-high-process 60
+   ```
+
+4. Wait for RHACS to detect the unauthorized process execution. Revisit the deployment's Risk Assessment and observe any changes in its risk score.
+
+5. Investigate the running processes inside the container. Identify the process responsible for the highest CPU utilization.
+
+6. Record the PID and CPU utilization for your investigation, and submit the process name as your final answer.
+
+### Solution – Task 3: Step-by-step
+
+#### Step 1: Open the deployment risk assessment
+
+1. In RHACS, select **Risk**.
+2. Filter for deployment `todo-app2`.
+3. Select the deployment in namespace `deploy-si`.
+4. Open **Risk Indicators**.
+5. Review **Policy Violations** and **Image Vulnerabilities**.
+6. Record the initial risk priority/score shown in the deployment list. Do not change or remediate the listed violations during this initial assessment.
+
+The supplied screenshot shows an example of the **Risk Indicators** panel. In that earlier capture, the deployment priority displayed as `30`; your own lab may show a different value.
+
+
+<img width="1672" height="953" alt="01-process-discovery-initial" src="https://github.com/user-attachments/assets/d7415f9b-5f88-4ce4-84b3-2cc072904718" />
+<img width="1672" height="953" alt="03-risk-indicators-initial" src="https://github.com/user-attachments/assets/a6f0bc79-955c-474c-8ec3-1afd07acbeab" />
+
+
+#### Step 2: Review Process Discovery and lock the baseline
+
+1. With `todo-app2` selected, open **Process Discovery**.
+2. Review **History of Running Processes** and **Spec Container Baselines**.
+3. Identify the processes required for normal operation of the Python HTTP server.
+4. Ensure that the trigger process `/usr/local/bin/cpu-high-process` and the CPU workload executable `/usr/bin/dd` are **not** included in the approved baseline.
+5. Remove an unwanted entry from the baseline if it was previously learned, using the remove control shown beside that baseline entry.
+6. Lock the baseline using the lock control in the **Spec Container Baselines** panel.
+7. Confirm that the baseline is locked before running the trigger.
+
+**Important:** Locking a process baseline does not stop a process from executing. It prevents newly observed processes from being automatically accepted into the approved baseline. RHACS can then report process activity outside the locked baseline when the relevant policy is configured. Do not click the `+` control for an unexpected process; that action adds it to the baseline.
+
+The following screenshots show the Process Discovery panel and baseline area from the supplied lab environment:
+
+
+<img width="1672" height="953" alt="01-process-discovery-initial" src="https://github.com/user-attachments/assets/9e771b7e-433c-43bf-8949-8515cdc28e81" />
+
+<img width="1672" height="953" alt="02-process-discovery-after-trigger" src="https://github.com/user-attachments/assets/99c439f9-0069-496c-9c6a-3bff68615d7f" />
+
+<img width="1633" height="902" alt="04-baseline-review" src="https://github.com/user-attachments/assets/2b4f645a-79c6-4eea-956f-764406669cb1" />
+
+
+#### Step 3: Trigger unauthorized process activity
+
+From the workstation as `student`, execute the task command exactly as written:
+
+```bash
+oc exec -n deploy-si deploy/todo-app2 -- /usr/local/bin/cpu-high-process 60
+```
+
+The trigger starts a CPU-intensive workload. The script used in the tested image launches `dd` to consume CPU. The duration argument `60` means the workload is intended to run for approximately 60 seconds.
+
+**Timing tip:** Keep a second terminal ready for the process inspection in Step 5. Run the inspection while the workload is active. If the process finishes before you inspect it, run the trigger again.
+
+#### Step 4: Verify process activity in RHACS
+
+1. Return to **Risk → todo-app2 → Process Discovery**.
+2. Review **History of Running Processes**.
+3. Look for processes that were not part of the locked baseline.
+4. In the supplied screenshot, newly observed entries are highlighted in red and have a `+` control. Do not add these entries to the baseline.
+5. Check the deployment's policy violations, if the applicable unauthorized-process policy is enabled.
+6. Return to **Risk Indicators** and record the current risk priority/score for comparison with the initial value.
+
+<img width="1633" height="902" alt="05-unexpected-processes" src="https://github.com/user-attachments/assets/2eb6a7ba-a96c-4b67-aff1-a910e748f7d6" />
+
+
+**Note:** A process-baseline detection and a change in the overall deployment risk score are not necessarily the same event. Record the score that RHACS actually displays; do not assume that CPU utilization alone must increase the score.
+
+#### Step 5: Identify the process with the highest CPU utilization
+
+While the trigger is running, execute:
+
+```bash
 oc exec -n deploy-si deploy/todo-app2 -- \
-  python3 -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8080').status)"
-```
-
-Expected result:
-
-``` text
-200
-```
-
-If the deployment or pod is not ready, resolve that before continuing.
-
-## 2. Make sure the trigger script is present, but is not started automatically
-
-The container must contain the trigger script, but the normal container
-startup must launch only the Python web server. Otherwise, the trigger
-process will already be running when students create the baseline.
-
-The relevant Dockerfile lines should look like this:
-
-``` dockerfile
-RUN microdnf install -y python3 bash procps-ng && \
-    microdnf clean all && \
-    mkdir -p /devopswala
-
-COPY cpu-high-process /usr/local/bin/cpu-high-process
-
-RUN chmod 0755 /usr/local/bin/cpu-high-process
-
-EXPOSE 8080
-USER 1001
-WORKDIR /devopswala
-
-CMD ["python3", "-m", "http.server", "8080"]
-```
-
-`procps-ng` provides the `ps` utility used later to inspect CPU
-consumption. If your image already contains `ps`, installing this
-package may not be necessary.
-
-Do **not** use a startup command that launches `cpu-high-process` in the
-background. The trigger must run only after the baseline is locked.
-
-### Commit and push the image changes, if required
-
-From the source repository:
-
-``` bash
-cd /home/student/ex430-task2-build
-
-git add Dockerfile cpu-high-process
-git commit -m "Prepare normal startup and process investigation tools"
-git push origin main
-```
-
-If Git reports that there is nothing to commit, continue.
-
-Start a new OpenShift build:
-
-``` bash
-oc start-build todo-app2 -n deploy-si --follow
-```
-
-Wait for the deployment rollout:
-
-``` bash
-oc rollout status deployment/todo-app2 -n deploy-si --timeout=600s
-```
-
-Confirm the trigger is available:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  test -x /usr/local/bin/cpu-high-process
-echo $?
-```
-
-Expected result: `0`.
-
-Confirm the normal application is responding again:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  python3 -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8080').status)"
-```
-
-Expected result: `200`.
-
-## Step 3: Perform Initial Risk Assessment
-1. Navigate to RHACS → Risk.
-2. Locate and select the todo-app2 deployment in the deploy-si namespace.
-3. Open the Risk Indicators tab.
-4. Review the existing Policy Violations and Image Vulnerabilities.
-5. Record the initial deployment priority score.
-Do not modify any policies or attempt to resolve the existing violations.
-
-Use this record:
-```
-  Observation                Value
-  -------------------------- ---------------------------------
-  Deployment                 `todo-app2`
-  Namespace                  `deploy-si`
-  Initial risk score         Record the value shown in RHACS
-  Initial process activity   Record the processes shown
-```
-Do not assume a particular initial score. It depends on the cluster,
-image, policies and RHACS configuration.
-
-## 4. Review Process Discovery
-
-1.  Keep the `todo-app2` deployment selected.
-2.  Open the **Process Discovery** tab.
-3.  Review **History of Running Processes**.
-4.  Review **Spec Container Baselines**.
-5.  Identify the normal application process.
-
-For this lab, the expected application process is the Python HTTP
-server. Depending on the image and RHACS display, its executable may
-appear as `/usr/bin/python3` or another Python path.
-
-Do not automatically approve every process just because it appears in
-the list. Approve only processes required for normal application
-operation.
-
-### Baseline checklist
-
-  -----------------------------------------------------------------------
-  Process                             Treatment
-  ----------------------------------- -----------------------------------
-  Python HTTP server                  Allow as the normal application
-                                      process
-
-  `cpu-high-process`                  Do not allow in the normal baseline
-
-  Bash used by the trigger            Do not allow as a normal
-                                      application process unless your
-                                      tested application genuinely
-                                      requires it
-  -----------------------------------------------------------------------
-
-If the baseline contains unexpected processes, investigate why they are
-running before locking it.
-
-## 5. Lock the process execution baseline
-
-1.  In **Spec Container Baselines**, review the listed processes.
-2.  Ensure the baseline contains only the legitimate process or
-    processes required by the normal application.
-3.  Use the lock control in the baseline panel to lock the baseline.
-4.  Confirm that the UI indicates the baseline is locked.
-
-**Do not execute the trigger before locking the baseline.** If you
-execute it first and then approve or lock the resulting process list,
-you may accidentally authorize the process that the exercise is intended
-to detect.
-
-Record:
-
-  Observation                    Value
-  ------------------------------ --------------------
-  Baseline configured            Yes / No
-  Baseline locked                Yes / No
-  Approved application process   Python HTTP server
-
-## 6. Trigger the additional CPU-consuming process
-
-After the baseline is locked, return to the workstation terminal.
-
-Run:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  /usr/local/bin/cpu-high-process 60
-```
-
-The argument `60` requests a 60-second run.
-
-The script starts its CPU workers and then exits after the specified
-duration. The worker processes may be visible only while the trigger is
-running. If the process has already exited before you inspect it, run
-the trigger again and investigate immediately.
-
-Do not run the trigger before the baseline is locked.
-
-## 7. Verify the unauthorized process activity in RHACS
-
-While the trigger is running:
-
-1.  Return to RHACS.
-2.  Open **Risk** and select `todo-app2`.
-3.  Open **Process Discovery**.
-4.  Review **Event Timeline** and **History of Running Processes**.
-5.  Look for the process activity that was not part of the locked
-    baseline.
-6.  Check the RHACS violations view for a process-baseline or
-    unauthorized-process-execution violation, if the applicable policy
-    is enabled.
-
-Record the observations:
-
-  Observation                      Value
-  -------------------------------- ----------------------------
-  Additional process detected      Yes / No
-  Unauthorized process violation   Yes / No
-  Process shown by RHACS           Record the displayed name
-  Risk score after trigger         Record the displayed value
-
-The exact wording and timing of a violation depend on the RHACS version,
-baseline state and policy configuration. Process discovery activity and
-a policy violation are related but are not the same thing.
-
-## 8. Identify the process with the highest CPU utilization
-
-Run this command while the trigger is still active:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  ps -eo pid,ppid,comm,%cpu,args --sort=-%cpu
+ps -eo pid,comm,%cpu,args --sort=-%cpu
 ```
 
 The columns mean:
 
-  Column   Meaning
-  -------- ----------------------------------
-  `PID`    Process ID
-  `PPID`   Parent process ID
-  `COMM`   Process name
-  `%CPU`   CPU utilization reported by `ps`
-  `ARGS`   Full command and arguments
+| Column | Meaning |
+|---|---|
+| `PID` | Process ID |
+| `COMMAND` / `comm` | Process name |
+| `%CPU` | CPU utilization reported by `ps` |
+| `ARGS` | Full command and arguments |
 
-Inspect the highest CPU entries. The process with the largest `%CPU`
-value is the candidate to report.
+In the instructor's verified test run, the output was:
 
-If the output is difficult to read, run:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  top -b -n 2
+```text
+PID  COMMAND  %CPU  COMMAND
+13   dd       99.6  /usr/bin/coreutils --coreutils-prog-shebang=dd /usr/bin/dd if=/dev/zero of=/dev/null status=none
+1    python3   0.2  python3 -m http.server 8080
+7    bash      0.2  bash /usr/local/bin/cpu-high-process 120
+14   sleep     0.0  /usr/bin/coreutils --coreutils-prog-shebang=sleep /usr/bin/sleep 120
+15   ps        0.0  ps -eo pid,comm,%cpu,args --sort=-%cpu
 ```
 
-If `ps` or `top` is unavailable, ensure the image includes `procps-ng`,
-rebuild it, and repeat the test.
+The highest CPU-consuming process in this verified run was:
 
-### Important note about this trigger script
+- **PID:** `13`
+- **CPU utilization:** `99.6%`
+- **Process name:** `dd`
+- **Executable path:** `/usr/bin/dd`
 
-The supplied `cpu-high-process` script starts three background CPU
-workers using Bash. Depending on how the shell and operating system
-expose those worker processes, the CPU-consuming entries may be reported
-as Bash processes rather than as the parent script's path.
+PIDs and CPU percentages are examples from the instructor's run. They can differ each time the task is executed. Students must use their own live output.
 
-Therefore, **do not assume that the answer is `cpu-high-process`**. Use
-the actual `ps` output from your running container. Record the PID and
-CPU percentage as evidence, then submit the process name from the `COMM`
-column in lowercase, without a path.
+#### Step 6: Submit the answer
 
-A PID is temporary and can change after a restart or a new trigger run.
-The process name is the requested final answer.
+Students should record the PID and CPU percentage as investigation evidence, then submit only the process name in lowercase, without the path.
 
-## 9. Compare the risk assessment
+**Instructor answer key:**
 
-Return to the RHACS deployment view and compare the risk score with the
-value recorded in Step 3.
-
-  Measurement                        Before trigger   After trigger
-  -------------------------------- ---------------- ---------------
-  Risk score                           Record value    Record value
-  Process activity                     Record value    Record value
-  Unauthorized-process violation       Record value    Record value
-
-Do not claim that CPU load alone caused a risk-score increase. If the
-score does not change, the process-baseline detection can still
-demonstrate the intended learning outcome. Review the applicable RHACS
-policy and risk indicators if a score change is a required assessment
-criterion.
-
-## 10. Suggested student submission
-
-Students should submit:
-
-1.  Initial deployment risk score.
-2.  Confirmation that the process baseline was locked.
-3.  Confirmation that the additional process was detected.
-4.  PID of the highest CPU-consuming process during the test.
-5.  CPU utilization observed for that process.
-6.  Final answer: the process name only, lowercase and without its path.
-
-### Final-answer format
-
-``` text
-process-name
+```text
+dd
 ```
 
-The instructor should determine the expected process name from a test
-run on the actual lab image and RHACS environment. Do not publish a
-guessed answer.
+---
 
-------------------------------------------------------------------------
+## Final verification checklist for the instructor
 
-## 11. Troubleshooting
+Before distributing the lab, verify the following in a fresh run:
 
-### The trigger command says permission denied
+- [ ] The collection `prod` can be created using the requested cluster and namespace label.
+- [ ] The intended `deploy-si` namespace matches the collection criteria if Task 2 uses that collection.
+- [ ] The `prodvuln` report can be generated and downloaded as a ZIP file.
+- [ ] The `todo-app2` deployment is running in `deploy-si`.
+- [ ] The normal application processes are present before the baseline is locked.
+- [ ] `/usr/local/bin/cpu-high-process` and `/usr/bin/dd` are not approved in the locked baseline.
+- [ ] The baseline is locked before the trigger is executed.
+- [ ] RHACS displays the newly observed process activity after the trigger.
+- [ ] The `ps` command identifies the highest CPU-consuming process.
+- [ ] The tested answer is `dd` for the supplied trigger implementation.
 
-Check the executable bit in the image:
+## Important instructor notes
 
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  ls -l /usr/local/bin/cpu-high-process
-```
-
-The file should have execute permission. If it does not, add this to the
-Dockerfile and rebuild:
-
-``` dockerfile
-RUN chmod 0755 /usr/local/bin/cpu-high-process
-```
-
-### The trigger command says file not found
-
-Check that the script was copied into the image:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  ls -l /usr/local/bin/cpu-high-process
-```
-
-Check that Bash is installed:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  bash --version
-```
-
-### No unauthorized process appears
-
--   Confirm that the baseline was locked before running the trigger.
--   Confirm that the trigger actually started.
--   Inspect the pod's process list while the trigger is active.
--   Check that the correct deployment and container are selected in
-    RHACS.
--   Allow time for RHACS to collect and display process activity.
--   Confirm that the relevant RHACS policy is enabled if you expect a
-    violation.
-
-### The process has disappeared
-
-The trigger is time-limited. Run it again with a longer duration, for
-example:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  /usr/local/bin/cpu-high-process 180
-```
-
-Then inspect CPU utilization immediately.
-
-### The deployment restarts or becomes unavailable
-
-Check:
-
-``` bash
-oc get pods -n deploy-si
-oc describe deployment todo-app2 -n deploy-si
-oc logs deployment/todo-app2 -n deploy-si
-```
-
-Your deployment has a CPU limit of one core. Three workers may compete
-for that limited CPU. If the application becomes unresponsive, stop the
-test and review the resource settings before repeating it.
-
-------------------------------------------------------------------------
-
-## 12. Restore the normal lab state
-
-After completing the exercise, allow the trigger to finish. Confirm that
-the normal application is still available:
-
-``` bash
-oc exec -n deploy-si deploy/todo-app2 -- \
-  python3 -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8080').status)"
-```
-
-Expected result:
-
-``` text
-200
-```
-
-If the exercise requires a clean baseline for the next student, follow
-your lab reset procedure. Do not leave the baseline in an unintended
-unlocked or modified state.
+1. **Cluster name:** The task text specifies `asia-del-ocp-cluster`. The supplied screenshots were captured earlier when the RHACS interface displayed `my-cluster`. Use the exact cluster name configured in the final lab environment.
+2. **Collection/report scope:** Task 1 selects namespaces by label, whereas Task 2 explicitly names `deploy-si`. Ensure these scopes are consistent in the prepared environment.
+3. **Baseline hygiene:** Earlier test runs can leave processes in the baseline. Before a student attempt, reset or review the baseline so that the trigger process and `dd` are not approved.
+4. **CPU investigation timing:** The workload is time-limited. Students must inspect CPU utilization while it is running.
+5. **Risk score:** The score depends on RHACS policy and environment configuration. Assess the process discovery and CPU investigation independently of whether the numeric risk score changes.
