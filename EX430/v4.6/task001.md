@@ -125,7 +125,7 @@ oc exec -n deploy-si deploy/todo-app2 -- \
 
 Expected result: `200`.
 
-Step 3: Perform Initial Risk Assessment
+## Step 3: Perform Initial Risk Assessment
 1. Navigate to RHACS → Risk.
 2. Locate and select the todo-app2 deployment in the deploy-si namespace.
 3. Open the Risk Indicators tab.
@@ -134,14 +134,14 @@ Step 3: Perform Initial Risk Assessment
 Do not modify any policies or attempt to resolve the existing violations.
 
 Use this record:
-
+```
   Observation                Value
   -------------------------- ---------------------------------
   Deployment                 `todo-app2`
   Namespace                  `deploy-si`
   Initial risk score         Record the value shown in RHACS
   Initial process activity   Record the processes shown
-
+```
 Do not assume a particular initial score. It depends on the cluster,
 image, policies and RHACS configuration.
 
