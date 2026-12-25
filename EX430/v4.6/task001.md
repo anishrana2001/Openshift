@@ -125,15 +125,13 @@ oc exec -n deploy-si deploy/todo-app2 -- \
 
 Expected result: `200`.
 
-## 3. Record the initial RHACS risk assessment
-
-1.  Open the RHACS portal.
-2.  Navigate to **Risk**.
-3.  Filter for deployment `todo-app2`.
-4.  Select the deployment in namespace `deploy-si`.
-5.  Open **Risk Indicators** and review the deployment's risk
-    information.
-6.  Record the initial risk score.
+Step 3: Perform Initial Risk Assessment
+1. Navigate to RHACS → Risk.
+2. Locate and select the todo-app2 deployment in the deploy-si namespace.
+3. Open the Risk Indicators tab.
+4. Review the existing Policy Violations and Image Vulnerabilities.
+5. Record the initial deployment priority score.
+Do not modify any policies or attempt to resolve the existing violations.
 
 Use this record:
 
