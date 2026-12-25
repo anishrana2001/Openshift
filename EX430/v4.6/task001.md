@@ -1,4 +1,4 @@
-# EX430 – RHACS Practical Lab: Instructor Solution
+# EX430 – RHACS Practical Lab: Instructor Solution -- This task focused on runtime security (detecting unauthorized processes after a container starts)
 
 ## How to prepare the lab 
 ```bash
