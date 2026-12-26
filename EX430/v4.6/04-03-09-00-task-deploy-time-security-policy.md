@@ -5,9 +5,9 @@
 As the `student` user on the `workstation` machine, prepare the lab environment by running the following commands:
 
 ```bash
-wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX430/v4.6/09-00-task-vulnerability-review.sh
-chmod +x 09-00-task-vulnerability-review.sh
-sh 09-00-task-vulnerability-review.sh
+wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX430/v4.6/09-00-task-deploy-time-security-policy.sh
+chmod +x 09-00-task-deploy-time-security-policy.sh
+sh 09-00-task-deploy-time-security-policy.sh
 ```
 
 ## Task 4. Implement Deploy-Time Security Policies
