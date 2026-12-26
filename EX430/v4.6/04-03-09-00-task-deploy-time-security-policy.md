@@ -70,6 +70,10 @@ The namespace scope must match names beginning with `orion`; use the regular exp
 ### 01 · Open the policy wizard
 
 In the RHACS portal, expand **Platform Configuration → Policy Management**. Search for `Block-Restricted-HTTPD-Image` first. If it is your own previous lab policy, review it with the instructor before editing. Otherwise, with no matching policy, click **Create policy**.
+
+
+<img width="468" height="161" alt="image" src="https://github.com/user-attachments/assets/975230d8-88df-4663-91b4-477b0c086508" />
+
 <img width="1404" height="559" alt="05" src="https://github.com/user-attachments/assets/845a02b6-7058-48a0-9a7f-d05360d98e03" />
 
 
