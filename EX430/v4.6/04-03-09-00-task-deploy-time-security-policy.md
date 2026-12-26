@@ -96,7 +96,8 @@ In **Policy criteria → Rules**, expand **Image registry** in the fields panel.
 | Image Tag | `1-331` | `^1-331$` |
 
 **Image Name** includes the repository path. Omit the registry, colon and tag from this field. Using OR could block the approved UBI image simply because it shares the registry. Click **Next**.
-<img width="1404" height="559" alt="08" src="https://github.com/user-attachments/assets/4e34c5cd-9cdf-4e36-98b1-6358d184f79c" />
+
+<img width="628" height="673" alt="image" src="https://github.com/user-attachments/assets/83c7a2b1-79fb-4f68-8fe8-8fd7f7b2161e" />
 
 
 ### 05 · Add the namespace inclusion
