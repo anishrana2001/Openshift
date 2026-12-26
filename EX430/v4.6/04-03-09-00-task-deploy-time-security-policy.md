@@ -117,7 +117,8 @@ The caret anchors the start. The literal text `orion` must come first. The suffi
 
 Set the policy to **Enabled**, select **Inform and enforce**, then turn on enforcement for **Deploy**. No notifier is required. Click **Next**. Severity controls priority. The enforcement settings control whether the request can be denied.
 
-<img width="1404" height="559" alt="10" src="https://github.com/user-attachments/assets/9840d950-bc6e-47a6-91ec-e111093750e2" />
+<img width="1521" height="673" alt="image" src="https://github.com/user-attachments/assets/4261d17a-5dc7-4636-9a50-abc6d7b6af4d" />
+
 
 
 ### 07 · Review and save
