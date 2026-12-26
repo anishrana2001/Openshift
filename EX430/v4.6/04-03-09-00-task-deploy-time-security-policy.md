@@ -70,18 +70,21 @@ The namespace scope must match names beginning with `orion`; use the regular exp
 ### 01 · Open the policy wizard
 
 In the RHACS portal, expand **Platform Configuration → Policy Management**. Search for `Block-Restricted-HTTPD-Image` first. If it is your own previous lab policy, review it with the instructor before editing. Otherwise, with no matching policy, click **Create policy**.
-![05.png](EX430_Task4_Solution/images/ex430-task4/05.png)
+<img width="1404" height="559" alt="05" src="https://github.com/user-attachments/assets/845a02b6-7058-48a0-9a7f-d05360d98e03" />
+
 
 ### 02 · Enter policy details
 
 Enter the name exactly as shown, select **High**, and select a category. **Security Best Practices** is a suggested category because the wizard requires one and the exercise leaves it open. Add the optional text below to help users understand a denial. Click **Next**.
-![06.png](EX430_Task4_Solution/images/ex430-task4/06.png)
+<img width="1404" height="626" alt="06" src="https://github.com/user-attachments/assets/2a8afdc1-b7cd-4063-a1a5-6800049497c9" />
+
 
 ### 03 · Choose the lifecycle
 
 Select **Deploy** only. Clear Build and Runtime if selected. Click **Next**. The goal is to evaluate a new workload when the API receives it, before its container starts.
 
-![07.png](EX430_Task4_Solution/images/ex430-task4/07.png)
+<img width="1404" height="493" alt="07" src="https://github.com/user-attachments/assets/a650c388-93ea-405c-913d-e9aca81cea20" />
+
 ### 04 · Build a single image rule
 
 In **Policy criteria → Rules**, expand **Image registry** in the fields panel. Drag the following three fields into **one rule**. Use positive matching with **AND** across the fields. Leave **NOT** off. Use the literal column for exact text inputs. If you explicitly select regular expression matching, use the anchored column instead. Enter only one value per field.
@@ -93,7 +96,8 @@ In **Policy criteria → Rules**, expand **Image registry** in the fields panel.
 | Image Tag | `1-331` | `^1-331$` |
 
 **Image Name** includes the repository path. Omit the registry, colon and tag from this field. Using OR could block the approved UBI image simply because it shares the registry. Click **Next**.
-![08.png](EX430_Task4_Solution/images/ex430-task4/08.png)
+<img width="1404" height="559" alt="08" src="https://github.com/user-attachments/assets/4e34c5cd-9cdf-4e36-98b1-6358d184f79c" />
+
 
 ### 05 · Add the namespace inclusion
 
@@ -104,17 +108,23 @@ Select **Add inclusion scope**. In the namespace field use the RE2 expression be
 ```
 
 The caret anchors the start. The literal text `orion` must come first. The suffix `.*` permits zero or more characters and the dollar sign anchors the end. This includes `orion` and `orion2` as well as `orion-apps`. It excludes `my-orion-apps`. Avoid additional broad inclusions or an exclusion for this prefix. Click **Next**.
-![09.png](EX430_Task4_Solution/images/ex430-task4/09.png)
+
+<img width="1404" height="559" alt="09" src="https://github.com/user-attachments/assets/b5baf7ad-88a3-4eaa-9026-337130216901" />
+
 
 ### 06 · Enable enforcement
 
 Set the policy to **Enabled**, select **Inform and enforce**, then turn on enforcement for **Deploy**. No notifier is required. Click **Next**. Severity controls priority. The enforcement settings control whether the request can be denied.
-![10.png](EX430_Task4_Solution/images/ex430-task4/10.png)
+
+<img width="1404" height="559" alt="10" src="https://github.com/user-attachments/assets/9840d950-bc6e-47a6-91ec-e111093750e2" />
+
 
 ### 07 · Review and save
 
 Check the summary and **Preview violations**. An empty preview is possible because the test deployments do not exist yet. If unrelated workloads appear, go back and check the scope and AND rule. Click **Save**. Find the saved policy again and confirm it is enabled. Allow the secured cluster to receive the change before testing.
-![11.png](EX430_Task4_Solution/images/ex430-task4/11.png)
+
+<img width="1404" height="626" alt="11" src="https://github.com/user-attachments/assets/2885a3ca-463e-497b-a49f-2b0608b94b08" />
+
 
 ## Task 4.2 · Verify rejection in all three orion namespaces
 
@@ -128,7 +138,9 @@ oc create deployment restricted-test -n orion-apps \
   --image=registry.access.redhat.com/ubi9/httpd-24:1-331
 oc get deployment restricted-test -n orion-apps
 ```
-![12.png](EX430_Task4_Solution/images/ex430-task4/12.png)
+
+<img width="1404" height="552" alt="12" src="https://github.com/user-attachments/assets/3c93541c-b1df-4f4f-8a44-afad40068ff9" />
+
 
 ### 09 · Test `orion-test`
 
@@ -138,7 +150,9 @@ oc create deployment restricted-test -n orion-test \
   --image=registry.access.redhat.com/ubi9/httpd-24:1-331
 oc get deployment restricted-test -n orion-test
 ```
-![13.png](EX430_Task4_Solution/images/ex430-task4/13.png)
+
+<img width="1404" height="552" alt="13" src="https://github.com/user-attachments/assets/4eee04f6-0182-4364-a97b-68eb99d51e3b" />
+
 
 ### 10 · Test `orion-production`
 
@@ -148,13 +162,17 @@ oc create deployment restricted-test -n orion-production \
   --image=registry.access.redhat.com/ubi9/httpd-24:1-331
 oc get deployment restricted-test -n orion-production
 ```
-![14.png](EX430_Task4_Solution/images/ex430-task4/14.png)
+
+<img width="1404" height="552" alt="14" src="https://github.com/user-attachments/assets/81060316-891f-46af-8544-26a1cf6260b5" />
+
 
 
 ### 11 · Find each attempted violation
 
 In RHACS, open **Violations → Attempted**. Choose **Applications** or **Full view**. Filter by the policy name, then narrow by namespace and time. Open the matching row and compare the deployment, cluster, namespace and violation details with the request. Repeat for all three namespaces. Capture each detail view for your evidence.
-![15.png](EX430_Task4_Solution/images/ex430-task4/15.png)
+
+<img width="1404" height="559" alt="15" src="https://github.com/user-attachments/assets/594b7a18-efcf-4579-802d-1a4d06d117fb" />
+
 
 If only the terminal denial is available, mark the portal review **pending**. Clear unrelated filters, check the time range and permissions, and refresh. The Active tab alone may miss a blocked attempt.
 
@@ -170,7 +188,8 @@ oc create deployment restricted-test -n nebula-apps \
   --image=registry.access.redhat.com/ubi9/httpd-24:1-331
 oc get deployment restricted-test -n nebula-apps -o custom-columns='NAME:.metadata.name,IMAGE:.spec.template.spec.containers[0].image'
 ```
-![16.png](EX430_Task4_Solution/images/ex430-task4/16.png)
+<img width="1404" height="509" alt="16" src="https://github.com/user-attachments/assets/26f94d7f-e2ae-4966-9304-75d0004ee482" />
+
 
 ### 17 · Test `deploy-si`
 
@@ -182,7 +201,9 @@ oc create deployment restricted-test -n deploy-si \
   --image=registry.access.redhat.com/ubi9/httpd-24:1-331
 oc get deployment restricted-test -n deploy-si -o custom-columns='NAME:.metadata.name,IMAGE:.spec.template.spec.containers[0].image'
 ```
-![17.png](EX430_Task4_Solution/images/ex430-task4/17.png)
+
+<img width="1404" height="509" alt="17" src="https://github.com/user-attachments/assets/f325d47c-442b-40f5-a3f3-1b505ca43ebe" />
+
 
 ### 14 · Test `production`
 
@@ -193,7 +214,8 @@ oc create deployment restricted-test -n production \
 oc get deployment restricted-test -n production -o custom-columns='NAME:.metadata.name,IMAGE:.spec.template.spec.containers[0].image'
 ```
 
-![18.png](EX430_Task4_Solution/images/ex430-task4/18.png)
+<img width="1404" height="509" alt="18" src="https://github.com/user-attachments/assets/7395c992-c1ed-4d08-ac21-b58c874fcc42" />
+
 
 ## Task 4.4 · Keep the namespace and change the image
 
@@ -205,7 +227,7 @@ Use a long-running command so the generic UBI container stays up while you inspe
 oc create deployment approved-test -n orion-apps \
   --image=registry.access.redhat.com/ubi9/ubi:latest -- /bin/sh -c 'sleep 3600'
 ```
-![19.png](EX430_Task4_Solution/images/ex430-task4/19.png)
+<img width="1404" height="423" alt="19" src="https://github.com/user-attachments/assets/9b49e94b-9391-4d16-9a8a-867f8c20b359" />
 
 ### 16 · Check admission and readiness separately
 
@@ -217,13 +239,17 @@ oc get pods -n orion-apps -l app=approved-test
 
 If the Deployment exists but the rollout times out, inspect pod events with `oc describe pods -n orion-apps -l app=approved-test`. An image pull failure occurs after admission. Report the admission outcome and the readiness problem separately.
 
-![20.png](EX430_Task4_Solution/images/ex430-task4/20.png)
+<img width="1404" height="552" alt="20" src="https://github.com/user-attachments/assets/d32f67db-c36d-422f-954d-6d247ef28512" />
+
+
 ## Evaluation
 
 ### 17 · Record all seven outcomes
 
 The example below shows the expected pattern. Complete the blank columns from your own run. For denied attempts attach both the terminal message and the corresponding RHACS detail. For admitted workloads retain the create response and status. Redact private server addresses, account details and credentials before sharing.
-![21.png](EX430_Task4_Solution/images/ex430-task4/21.png)
+
+<img width="1404" height="559" alt="21" src="https://github.com/user-attachments/assets/50088662-f38a-474e-ad1c-1f674c0b0c46" />
+
 
 | Test | Namespace | Image | Expected from this policy | Actual result / time | Evidence / pod status |
 |---|---|---|---|---|---|
@@ -259,7 +285,9 @@ oc delete deployment restricted-test -n deploy-si
 oc delete deployment restricted-test -n production
 oc delete deployment approved-test -n orion-apps
 ```
-![22.png](EX430_Task4_Solution/images/ex430-task4/22.png)
+<img width="1404" height="380" alt="22" src="https://github.com/user-attachments/assets/dceaeffe-d914-4bde-b51d-8433adf7cc5f" />
+
+
 ## References
 
 - [Repository preparation script](https://github.com/anishrana2001/Openshift/blob/main/EX430/v4.6/09-00-task-deploy-time-security-policy.sh) — compare the downloaded script with the instructor’s copy before use.
