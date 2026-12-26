@@ -82,106 +82,129 @@ Identify and record the following information for each violation:
 
 Determine whether the enforcement action was successfully executed against each offending pod.
 
-### Task 5.6. Validate Enforcement Across Multiple Package Management Utilities
+<details>
+<summary><strong>✅ 🚀 Show the complete solution and explanation</strong></summary>
 
-Verify that the policy created in Task 5.1 detects software installation attempts performed using different package management utilities commonly available in RHEL-based container images.
 
-Create the following deployments in the `atlas-testing` namespace:
 
-| Deployment name | Container image |
+
+## Solution:
+
+Yes, we can clone the existing Red Hat policy. **For this EX430 exercise, cloning is the better approach.** I overlooked the built-in policy when preparing the earlier solution.
+
+I verified this against the official Red Hat RHACS 4.6 documentation.
+
+## 1. Existing Red Hat policy
+
+Red Hat already provides the following default security policy. [docs.redhat.com](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/pdf/operating/Red_Hat_Advanced_Cluster_Security_for_Kubernetes-4.6-Operating-en-US.pdf?utm_source=chatgpt.com#page=104)
+
+| Parameter | Default configuration |
 |---|---|
-| `dnf-validation` | `registry.access.redhat.com/ubi9/ubi:latest` |
-| `yum-validation` | `registry.access.redhat.com/ubi9/ubi:latest` |
-| `microdnf-validation` | `registry.access.redhat.com/ubi9/ubi-minimal:latest` |
+| Policy name | **Red Hat Package Manager Execution** |
+| Lifecycle stage | Runtime |
+| Status | Enabled |
+| Purpose | Detect package manager execution on Red Hat, Fedora and CentOS containers |
 
-Ensure that all three deployments have running containers.
+Red Hat also explicitly states that default policies must be cloned before their criteria can be edited. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html/operating/managing-security-policies?utm_source=chatgpt.com)
 
-Access each container and attempt to install the `tree` package using the package management utility corresponding to its deployment name.
+## 2. Revised solution for Task 5.1
 
-Verify that the policy detects each installation attempt and initiates runtime enforcement against the offending pod.
+### Step 1. Locate the existing policy
 
-Review the corresponding violations in the RHACS portal and identify the actual executable name and process arguments captured for each installation attempt.
-
-Correct the policy criteria if any required package management utility is not detected.
-
-Record the result of each test.
-
-### Task 5.7. Verify Pod Termination and Automatic Workload Recovery
-
-Verify the behaviour of an OpenShift deployment following runtime enforcement by RHACS.
-
-Create a deployment named `runtime-recovery-test` with **three replicas** in the `atlas-production` namespace using the image `registry.access.redhat.com/ubi9/ubi:latest`.
-
-Ensure that all three pods are running and ready.
-
-Record the following information before triggering the policy violation:
-
-- Deployment name
-- Desired replica count
-- Available replica count
-- Pod names
-- Pod UIDs
-- Pod restart counts
-
-Access one of the running pods and attempt to install the `tree` package.
-
-Monitor the deployment and its associated pods during and after runtime enforcement.
-
-Verify that the following conditions are satisfied:
-
-- RHACS detects the unauthorized software installation attempt.
-- RHACS terminates the offending pod.
-- The remaining two pods continue running without interruption.
-- The OpenShift deployment controller automatically creates a replacement pod.
-- The replacement pod has a different UID from the terminated pod.
-- The deployment returns to three available replicas.
-- The corresponding runtime policy violation remains available for investigation in the RHACS portal.
-
-Record the observations before and after enforcement.
-
----
-
-## Evaluation
-
-Review the results of all tests and confirm that:
-
-- The `Block-Unauthorized-Package-Installation` policy is configured with High severity.
-- The policy is configured for the Runtime lifecycle stage.
-- The policy detects software installation processes associated with RHEL, Fedora Linux and CentOS Linux.
-- Runtime enforcement is enabled.
-- Software installation attempts trigger enforcement in namespaces whose names begin with `atlas`.
-- The policy does not apply to namespaces outside the `atlas` naming pattern.
-- Normal container operations do not trigger the policy.
-- Software installation attempts using `dnf`, `yum` and `microdnf` are detected.
-- Runtime policy violations are visible in the RHACS portal.
-- Offending pods are terminated without unnecessarily disrupting other replicas.
-- The deployment controller automatically restores the desired replica count following runtime enforcement.
-
-Correct any configuration issues and repeat the relevant tests until the expected behaviour is verified.
-
----
-
-## Important
-
-- The RHACS Sensor and Collector components must be installed and operational on the secured cluster.
-- Runtime process monitoring and enforcement must be operational before students start the exercise.
-- The namespace scope must match names beginning with `atlas`. Use the regular expression `^atlas.*$` in the policy's namespace scope configuration.
-- Ensure that all six test namespaces exist before running the validation steps.
-- Ensure that the required package management utilities are available inside their respective container images.
-- Package repository connectivity, insufficient container privileges and unrelated security policies may independently prevent software installation. Verify specifically whether the policy created in Task 5.1 triggers enforcement.
-- Runtime process detection and pod termination can occur after an installation process starts. Verify enforcement through RHACS violations and pod events.
-- Testing with UBI images validates RHEL-based workloads. Separate Fedora and CentOS images are required to independently validate those distributions.
-
-**Note:** The following container images can be used for testing purposes.
+1. Log in to the RHACS portal.
+2. Navigate to **Platform Configuration → Policy Management**.
+3. Search for the following policy.
 
 ```text
-registry.access.redhat.com/ubi9/ubi:latest
-registry.access.redhat.com/ubi9/ubi-minimal:latest
+Red Hat Package Manager Execution
 ```
 
----
+### Step 2. Clone the existing policy
 
+1. Select **Red Hat Package Manager Execution**.
+2. Click **Actions → Clone policy**.
+3. Configure the cloned policy with the following details.
+
+| Parameter | Value |
+|---|---|
+| Policy name | `Block-Unauthorized-Package-Installation` |
+| Severity | High |
+| Category | Retain the existing category |
+| Lifecycle stage | Runtime |
+| Event source | Deployment |
+| Rules | Retain the existing rules initially |
+
+### Step 3. Review the existing policy rules
+
+Keep the inherited process detection criteria initially.
+
+Verify whether the existing rules cover the package managers required for Task 5.6.
+
+- `yum`
+- `dnf`
+- `microdnf`
+- `rpm`
+
+Modify the cloned policy only if the required coverage is missing.
+
+**Important:** The built-in policy detects package manager execution, which is broader than software installation alone. If you want to restrict only installation commands, additional process argument criteria may be necessary.
+
+### Step 4. Configure policy scope
+
+Navigate to **Policy behavior → Scope → Add inclusion scope**.
+
+| Parameter | Value |
+|---|---|
+| Cluster | Your secured lab cluster |
+| Namespace | `^atlas.*$` |
+| Deployment labels | Leave empty |
+| Exclusion scope | None |
+
+### Step 5. Configure enforcement
+
+Navigate to **Policy behavior → Actions**.
+
+| Parameter | Value |
+|---|---|
+| Activation state | Enabled |
+| Enforcement | Inform and enforce |
+| Runtime enforcement | Enabled |
+| Notifications | Optional |
+
+### Step 6. Review and save
+
+Review the cloned policy configuration and click **Save**.
+
+Leave the original Red Hat policy unchanged.
+
+## 3. Important consideration during validation
+
+Because the original Red Hat policy is enabled by default, you may still receive violations outside the `atlas` namespaces from the original policy.
+
+| Namespace | Original policy | Cloned policy |
+|---|---|---|
+| `atlas-apps` | May alert | Enforce |
+| `atlas-testing` | May alert | Enforce |
+| `atlas-production` | May alert | Enforce |
+| `nova-apps` | May alert | Outside scope |
+| `cosmos-testing` | May alert | Outside scope |
+| `stellar-production` | May alert | Outside scope |
+
+Students must verify the **exact policy name** when investigating violations.
+
+## 4. Official Red Hat references
+
+- [RHACS 4.6 – Managing Security Policies](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html/operating/managing-security-policies)
+  - Section 6.2.3 – Modifying existing security policies
+  - Section 6.3.5 – Default security policies
+- [RHACS 4.6 – Operating Guide PDF, page 104](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/pdf/operating/Red_Hat_Advanced_Cluster_Security_for_Kubernetes-4.6-Operating-en-US.pdf#page=104)
+
+**My recommendation for your EX430 lab:** Keep the original question unchanged so students must determine the appropriate implementation method themselves. In the solution document, use the cloning approach as the primary method. This teaches students how to discover, reuse and customize existing Red Hat security policies.
 **The two additional tasks introduced are:**
 
 - **Task 5.6 – Multiple Package Management Utilities:** Tests students' understanding of process-based policy criteria and detection coverage.
 - **Task 5.7 – Pod Termination and Automatic Workload Recovery:** Tests students' understanding of RHACS runtime enforcement, pod lifecycle, replica management and OpenShift workload recovery.
+
+# 🎓 End of Lab
+
+</details>
