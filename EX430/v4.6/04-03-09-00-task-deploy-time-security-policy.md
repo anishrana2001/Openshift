@@ -141,7 +141,8 @@ oc create deployment restricted-test -n orion-apps \
 oc get deployment restricted-test -n orion-apps
 ```
 
-<img width="1404" height="552" alt="12" src="https://github.com/user-attachments/assets/3c93541c-b1df-4f4f-8a44-afad40068ff9" />
+<img width="1521" height="673" alt="image" src="https://github.com/user-attachments/assets/50254256-2545-4388-b586-4a7a82e3cec2" />
+
 
 
 ### 09 · Test `orion-test`
