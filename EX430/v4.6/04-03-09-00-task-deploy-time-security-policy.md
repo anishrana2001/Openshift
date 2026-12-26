@@ -174,7 +174,8 @@ oc get deployment restricted-test -n orion-production
 
 In RHACS, open **Violations → Attempted**. Choose **Applications** or **Full view**. Filter by the policy name, then narrow by namespace and time. Open the matching row and compare the deployment, cluster, namespace and violation details with the request. Repeat for all three namespaces. Capture each detail view for your evidence.
 
-<img width="1404" height="559" alt="15" src="https://github.com/user-attachments/assets/594b7a18-efcf-4579-802d-1a4d06d117fb" />
+<img width="1521" height="673" alt="image" src="https://github.com/user-attachments/assets/51617def-7e24-44c5-8f30-d10c917426c7" />
+
 
 
 If only the terminal denial is available, mark the portal review **pending**. Clear unrelated filters, check the time range and permissions, and refresh. The Active tab alone may miss a blocked attempt.
