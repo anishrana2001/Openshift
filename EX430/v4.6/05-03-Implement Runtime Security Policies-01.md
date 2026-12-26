@@ -1,18 +1,4 @@
-# EX430 – Implement Runtime Security Policies
-
-## How to prepare the lab
-
-As the `student` user on the `workstation` machine, prepare the lab environment by running the following commands:
-
-```bash
-wget https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX430/v4.6/10-00-task-runtime-security-policy.sh
-chmod +x 10-00-task-runtime-security-policy.sh
-bash 10-00-task-runtime-security-policy.sh
-```
-
-> **Instructor note:** The above preparation script is a proposed filename and must be created and uploaded to the repository before use.
-
-## Task 5. Implement Runtime Security Policies
+# EX430 – Task 5- Implement Runtime Security Policies
 
 ### Task 5.1. Create a Runtime Security Policy
 
