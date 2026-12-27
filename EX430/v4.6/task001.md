@@ -5,6 +5,7 @@
 wget  https://raw.githubusercontent.com/anishrana2001/Openshift/refs/heads/main/EX430/v4.6/09-00-task-vulnerability-review.sh
 chmod +x 09-00-task-vulnerability-review.sh ; sh 09-00-task-vulnerability-review.sh
 ```
+<img width="1596" height="779" alt="image" src="https://github.com/user-attachments/assets/f52b0622-bbfd-4f1e-b2d0-6b1484ad143a" />
 
 ## Task 1. Create the collection named `prod` and select the namespace lebal `environment=customer-red-production` under cluster name  **`asia-del-ocp-cluster`**.
 
