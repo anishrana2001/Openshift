@@ -65,7 +65,7 @@ printf "%b============================================================%b\n" "${B
 printf "%b EX430 – Deploy-Time Security Policy Lab Preparation%b\n" "${BLUE}" "${NC}"
 printf "%b============================================================%b\n\n" "${BLUE}" "${NC}"
 
-oc login -u admin -p redhatocp https://api.ocp4.example.com:6443
+oc login -u admin -p redhatocp https://api.ocp4-mng.example.com:6443
 
 
 CURRENT_USER="$(oc whoami)"
