@@ -41,6 +41,13 @@ https://central-stackrox.apps.ocp4.example.com
 
 **`asia-del-ocp-cluster`** ==> https://api.ocp4-mng.example.com:6443
 
+# OpenShift Clusters
+
+| Cluster Name | API Server URL | | Console URL | Username |
+| :--- | :--- | :--- | :---|
+| uro-fr-ocp-cluster | `https://api.ocp4.example.com:6443` | https://console-openshift-console.apps.ocp4.example.com | admin |
+| asia-del-ocp-cluster | `https://api.ocp4-mng.example.com:6443` | https://console-openshift-console.apps.ocp4-mng.example.com. | admin |
+
 ---
 
 
