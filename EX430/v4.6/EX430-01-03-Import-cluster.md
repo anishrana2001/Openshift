@@ -36,10 +36,6 @@ https://central-stackrox.apps.ocp4.example.com
 
 
 
----
-**`uro-fr-ocp-cluster`**   ==> https://api.ocp4.example.com:6443
-
-**`asia-del-ocp-cluster`** ==> https://api.ocp4-mng.example.com:6443
 
 # OpenShift Clusters
 
