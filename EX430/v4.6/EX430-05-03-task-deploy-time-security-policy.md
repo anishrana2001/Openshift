@@ -10,9 +10,9 @@ chmod +x 09-00-task-deploy-time-security-policy.sh
 sh 09-00-task-deploy-time-security-policy.sh
 ```
 
-## Task 4. Implement Deploy-Time Security Policies
+## Task 5. Implement Deploy-Time Security Policies
 
-### Task 4.1. Create a Deploy-Time Security Policy in the **`asia-del-ocp-cluster`**
+### Task 5.1. Create a Deploy-Time Security Policy in the **`asia-del-ocp-cluster`**
 
 In RHACS, create a security policy named `Block-Restricted-HTTPD-Image` with **High** severity and with below requirements: 
 - configure it to evaluate workloads during the **Deploy** lifecycle stage.
@@ -20,23 +20,23 @@ In RHACS, create a security policy named `Block-Restricted-HTTPD-Image` with **H
 - Apply the policy only to namespaces whose names match with `orion`. For example, namespaces named `orion-apps`, `orion-test` and `orion-production` must be included in the policy scope, while namespaces outside this naming pattern must remain outside its scope.
 - Configure the policy action as **Inform and enforce**, and enable deploy-time enforcement so that matching workloads are rejected during deployment.
 
-### Task 4.2. Validate Policy Enforcement Across Multiple Namespaces
+### Task 5.2. Validate Policy Enforcement Across Multiple Namespaces
 
-- Verify that the policy created in Task 4.1 is enforced in namespaces covered by the `orion` naming pattern.
+- Verify that the policy created in Task 5.1 is enforced in namespaces covered by the `orion` naming pattern.
 - Attempt to deploy the image `registry.access.redhat.com/ubi9/httpd-24:1-331` in each of the following namespaces: `orion-apps`, `orion-test` and `orion-production`.
 - For each test, verify that RHACS rejects the deployment at deploy time and review the corresponding policy violation in the RHACS portal. Record the result of each test.
 
-### Task 4.3. Verify That Namespaces Outside the Policy Scope Are Not Affected
+### Task 5.3. Verify That Namespaces Outside the Policy Scope Are Not Affected
 
 - Verify that the policy does not apply to namespaces whose names do not begin with `orion`.
 - Attempt to deploy the same image, `registry.access.redhat.com/ubi9/httpd-24:1-331`, in the `nebula-apps`, `deploy-si` and `production` namespaces.
 - Confirm that this particular RHACS policy does not reject these deployments. Record the result of each test.
 - Other RHACS policies, Kubernetes admission controls or image-pull failures may still prevent a deployment.
-- For this task, verify specifically whether the policy created in Task 4.1 applies to the namespace being tested.
+- For this task, verify specifically whether the policy created in Task 5.1 applies to the namespace being tested.
 
-### Task 4.4. Verify Deployment of an Image That Is Not Restricted by This Policy
+### Task 5.4. Verify Deployment of an Image That Is Not Restricted by This Policy
 
-- Verify that the policy created in Task 4.1 does not block a different image in a namespace covered by the policy scope.
+- Verify that the policy created in Task 5.1 does not block a different image in a namespace covered by the policy scope.
 - Create a deployment named `approved-test` in the `orion-apps` namespace using the image `registry.access.redhat.com/ubi9/ubi:latest`.
 - Verify that the deployment is not rejected by the `Block-Restricted-HTTPD-Image` policy and check its status in OpenShift.
 
@@ -65,7 +65,7 @@ The namespace scope must match names beginning with `orion`; use the regular exp
 ## Solution:
 
 
-## Task 4.1 · Create the security policy
+## Task 5.1 · Create the security policy
 
 ### 01 · Open the policy wizard
 
@@ -132,7 +132,7 @@ Check the summary and **Preview violations**. An empty preview is possible becau
 <img width="1404" height="626" alt="11" src="https://github.com/user-attachments/assets/2885a3ca-463e-497b-a49f-2b0608b94b08" />
 
 
-## Task 4.2 · Verify rejection in all three orion namespaces
+## Task 5.2 · Verify rejection in all three orion namespaces
 
 Run each test separately. Record the time and the full response. The check after each request asks whether the Deployment exists. A denial naming **Block-Restricted-HTTPD-Image** plus a **NotFound** lookup is the expected combination. A missing object alone cannot identify which control rejected the request.
 
@@ -184,7 +184,7 @@ In RHACS, open **Violations → Attempted**. Choose **Applications** or **Full v
 
 If only the terminal denial is available, mark the portal review **pending**. Clear unrelated filters, check the time range and permissions, and refresh. The Active tab alone may miss a blocked attempt.
 
-## Task 4.3 · Keep the image and change the namespace
+## Task 5.3 · Keep the image and change the namespace
 
 Use the same HTTPD image in each namespace below. A successful create proves that the API admitted this request. Check the stored image as well. If another control denies creation, record its name and mark the test inconclusive until you can isolate the result. Do not disable other security policies.
 
@@ -225,7 +225,7 @@ oc get deployment restricted-test -n production -o custom-columns='NAME:.metadat
 <img width="1404" height="509" alt="18" src="https://github.com/user-attachments/assets/7395c992-c1ed-4d08-ac21-b58c874fcc42" />
 
 
-## Task 4.4 · Keep the namespace and change the image
+## Task 5.4 · Keep the namespace and change the image
 
 ### 15 · Create approved-test in orion-apps
 
