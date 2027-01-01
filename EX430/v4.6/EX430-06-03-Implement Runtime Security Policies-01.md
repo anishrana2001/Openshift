@@ -9,16 +9,16 @@
 </div>
 
 
-### Task 5.1. Create a Runtime Security Policy
+### Task 6.1. Create a Runtime Security Policy
 
 In RHACS, create a security policy named `Block-Unauthorized-Package-Installation` with **High** severity and configure it to evaluate workloads during the **Runtime** lifecycle stage.
 - Configure the policy to detect and prevent unauthorized software installation using package management utilities inside running containers based on Red Hat Enterprise Linux (RHEL), Fedora Linux or CentOS Linux.
 - Apply the policy only to namespaces whose names maching `atlas`. For example, namespaces named `atlas-apps`, `server-atlas-testing` and `atlas-production` must be included in the policy scope, while namespaces outside this naming pattern must remain outside its scope.
 - Configure the policy action as **Inform and enforce**, and **`enable runtime`** enforcement so that RHACS terminates offending pods when a matching software installation process is detected.
 
-### Task 5.2. Validate Runtime Policy Enforcement Across Multiple Namespaces
+### Task 6.2. Validate Runtime Policy Enforcement Across Multiple Namespaces
 
-- Verify that the policy created in Task 5.1 is enforced in namespaces covered by the `atlas` naming pattern.
+- Verify that the policy created in Task 6.1 is enforced in namespaces covered by the `atlas` naming pattern.
 - Create a deployment named `package-manager-test` using the image `registry.access.redhat.com/ubi9/ubi:latest` in each of the following namespaces:
 
   - `atlas-apps`
@@ -30,7 +30,7 @@ In RHACS, create a security policy named `Block-Unauthorized-Package-Installatio
 - For each test, verify that RHACS detects the software installation attempt and initiates runtime enforcement against the offending pod.
 - Review the corresponding policy violation in the RHACS portal and record the result of each test.
 
-### Task 5.3. Verify That Namespaces Outside the Policy Scope Are Not Affected
+### Task 6.3. Verify That Namespaces Outside the Policy Scope Are Not Affected
 
 - Verify that the policy does not apply to namespaces whose names do not begin with `atlas`.
 - Create a deployment named `package-manager-test` using the same container image in each of the following namespaces:
@@ -43,9 +43,9 @@ In RHACS, create a security policy named `Block-Unauthorized-Package-Installatio
 - Confirm that the `Block-Unauthorized-Package-Installation` policy does not trigger runtime enforcement against these workloads.
 - Record the result of each test.
 
-### Task 5.4. Verify That Normal Container Operations Are Not Affected
+### Task 6.4. Verify That Normal Container Operations Are Not Affected
 
-- Verify that the policy created in Task 5.1 does not interfere with normal container operations in namespaces covered by the policy scope.
+- Verify that the policy created in Task 6.1 does not interfere with normal container operations in namespaces covered by the policy scope.
 - Access a running container in the `atlas-apps` namespace and perform the following operations:
 
   - Display the operating system information.
@@ -57,9 +57,9 @@ In RHACS, create a security policy named `Block-Unauthorized-Package-Installatio
 - Verify that these operations do not trigger the `Block-Unauthorized-Package-Installation` policy and that the pod remains operational.
 - Record the result of the test.
 
-### Task 5.5. Investigate Runtime Policy Violations
+### Task 6.5. Investigate Runtime Policy Violations
 
-In the RHACS portal, review the runtime policy violations generated during Task 5.2.
+In the RHACS portal, review the runtime policy violations generated during Task 6.2.
 
 Identify and record the following information for each violation:
 
@@ -102,7 +102,7 @@ Red Hat already provides the following default security policy. [docs.redhat.com
 
 Red Hat also explicitly states that default policies must be cloned before their criteria can be edited. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html/operating/managing-security-policies?utm_source=chatgpt.com)
 
-## 2. Revised solution for Task 5.1
+## 2. Revised solution for Task 6.1
 
 ### Step 1. Locate the existing policy
 
@@ -133,7 +133,7 @@ Red Hat Package Manager Execution
 
 Keep the inherited process detection criteria initially.
 
-Verify whether the existing rules cover the package managers required for Task 5.6.
+Verify whether the existing rules cover the package managers required for Task 6.6.
 
 - `yum`
 - `dnf`
