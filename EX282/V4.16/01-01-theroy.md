@@ -1,10 +1,3 @@
-Bilkul! Let's understand this topic as if I am your Indian instructor teaching you in a Red Hat DO282 / OpenShift classroom.
-
-I'll use **simple English + Hindi (Hinglish)**, real-life examples, and practical OpenShift scenarios. I won't just translate the technical words; I'll explain what they actually mean, why we need them, and how they work.
-
-You can also use ChatGPT's **Read Aloud** option to listen to this explanation like a classroom lecture.
-
-# **Chapter: Introduction to Open Virtual Network (OVN)**
 
 ## **1. First, understand the basic problem. Why do we need OVN?**
 
